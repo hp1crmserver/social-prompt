@@ -4,7 +4,7 @@ Herramienta web para diseñar, estructurar y optimizar prompts destinados a crea
 
 **Versión:** 2.0  
 **Tipo:** aplicación web estática (HTML, CSS y JavaScript).  
-**Repositorio:** https://github.com/hp1crmserver/social-prompt
+**Repositorio:**social-prompt
 
 ## Novedades de la versión 2.0
 
