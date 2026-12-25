@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#101829" name="theme-color"/>
+<meta content="Aplicación responsive para construir prompts de contenido social con variables por formato, motores de IA, tamaños visuales, proyectos y exportación JSON." name="description"/>
+<title>Prompt Studio Social · Optimizador de prompts · v2.0</title>
+<style>
+:root{--bg:#0b1120;--panel:#111b2e;--panel2:#15223a;--line:#263651;--text:#f2f6ff;--muted:#9eacc5;--blue:#5c9dff;--cyan:#5ee7d1;--violet:#a994ff;--warning:#ffcc80;--good:#75e0af;--radius:18px;--shadow:0 18px 55px rgba(0,0,0,.2)}
+.app-version{display:inline-block;margin-left:5px;padding:3px 7px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:11px;letter-spacing:.02em;vertical-align:middle;font-weight:800}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,rgba(57,101,184,.17),transparent 32%),radial-gradient(ellipse at 90% 8%,rgba(131,88,211,.12),transparent 28%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1440px;margin:auto;padding:26px clamp(16px,3vw,42px) 48px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:13px}.brandmark{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;color:#081224;font-weight:950;font-size:21px;box-shadow:0 8px 24px rgba(92,157,255,.2)}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-weight:800}.brand h1{font-size:clamp(20px,2.4vw,29px);line-height:1.15;margin:2px 0 0;letter-spacing:-.04em}.version{border:1px solid var(--line);background:rgba(17,27,46,.75);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px;white-space:nowrap}.hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.75fr);gap:24px;align-items:stretch;margin-bottom:24px}.hero-copy{padding:8px 0}.hero h2{font-size:clamp(27px,3.4vw,43px);line-height:1.08;letter-spacing:-.045em;margin:0 0 12px;max-width:800px}.gradient-text{background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:730px;margin:0}.flow-card{border:1px solid var(--line);background:linear-gradient(145deg,rgba(21,34,58,.94),rgba(17,27,46,.88));border-radius:var(--radius);padding:17px 18px;box-shadow:var(--shadow)}.flow-title{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.13em;font-weight:800;margin:0 0 12px}.flow-step{display:flex;gap:10px;align-items:center;margin:9px 0;font-size:13px}.num{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#203453;color:var(--cyan);font-size:11px;font-weight:900;flex-shrink:0}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);gap:22px;align-items:start}.leftcol,.rightcol{display:grid;gap:18px}.panel{border:1px solid var(--line);background:rgba(17,27,46,.91);border-radius:var(--radius);padding:clamp(16px,2.1vw,24px);box-shadow:var(--shadow);min-width:0}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}.panel-title{display:flex;gap:11px;align-items:center}.panel-icon{width:36px;height:36px;border:1px solid #304666;border-radius:11px;display:grid;place-items:center;color:var(--cyan);background:#152742;font-weight:800}.panel h3{font-size:17px;letter-spacing:-.02em;margin:0}.panel-sub{color:var(--muted);font-size:12px;margin:2px 0 0}.required{color:var(--cyan);font-size:11px}.field{display:flex;flex-direction:column;gap:7px;min-width:0}.field label,.field-label{font-size:12px;color:#c6d2e7;font-weight:700}.field small{color:var(--muted);font-size:11px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.fields.three{grid-template-columns:repeat(3,minmax(0,1fr))}.full{grid-column:1/-1}input[type=text],input[type=number],select,textarea{width:100%;color:var(--text);background:#0b1424;border:1px solid #2d405c;border-radius:11px;padding:11px 12px;outline:none;transition:border .15s,box-shadow .15s}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(92,157,255,.12)}select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239eacc5' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}textarea{resize:vertical;min-height:120px}#topic{min-height:145px;font-size:15px;line-height:1.55}.subtle{color:var(--muted);font-size:12px}.counter{font-variant-numeric:tabular-nums}.control-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.toggle{display:flex;align-items:flex-start;gap:9px;color:#dce6f7;font-size:12px;cursor:pointer}.toggle input{accent-color:var(--blue);margin-top:3px;flex-shrink:0}.divider{height:1px;background:var(--line);margin:18px 0}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid #30435e;color:#cad7eb;background:#101a2d;border-radius:999px;padding:7px 11px;font-size:12px;cursor:pointer;transition:.15s}.chip:hover,.chip.active{background:#1c3654;border-color:var(--blue);color:white}.range-wrap{display:flex;align-items:center;gap:11px}.range-wrap input{width:100%;accent-color:var(--blue)}.range-value{font-size:12px;color:var(--cyan);font-weight:800;min-width:52px;text-align:right}.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}.action-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.btn{border:1px solid transparent;border-radius:11px;padding:11px 15px;font-weight:800;font-size:13px;display:inline-flex;justify-content:center;align-items:center;gap:8px;transition:transform .15s,filter .15s}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn-primary{background:linear-gradient(100deg,#5c9dff,#7c83ff);color:#081326;box-shadow:0 9px 24px rgba(92,157,255,.18)}.btn-secondary{background:#1a2a43;border-color:#354966;color:#f1f6ff}.btn-ghost{background:transparent;border-color:#30435e;color:#c8d5e8}.btn-success{background:#15372f;border-color:#286454;color:#a7f3d0}.btn:disabled{opacity:.55;cursor:wait;transform:none}.output-tabs{display:flex;gap:6px;background:#0b1424;border-radius:11px;padding:5px;margin-bottom:12px}.tab{flex:1;border:0;border-radius:8px;background:transparent;color:var(--muted);padding:9px 11px;font-size:12px;font-weight:800}.tab.active{background:#243956;color:white}.output-box{position:relative}.output-box textarea{min-height:365px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.7;padding:15px;background:#0a1220;border-color:#263a56}.output-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.status{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}.status-dot{width:6px;height:6px;background:var(--good);border-radius:99px}.status.error .status-dot{background:#ff8888}.output-empty{border:1px dashed #344a68;border-radius:12px;padding:26px;text-align:center;color:var(--muted);margin-bottom:12px}.output-empty .spark{font-size:28px;color:var(--violet);margin-bottom:8px}.output-empty strong{display:block;color:#e2eaf8;margin-bottom:4px}.output-empty p{font-size:12px;margin:0}.notice{border:1px solid #3a3b62;background:rgba(82,72,140,.12);color:#c8c9fa;padding:11px 12px;border-radius:10px;font-size:11px;margin-top:12px}.fineprint{color:#8292ad;font-size:11px;margin:12px 2px 0}.hidden{display:none!important}.mini-pill{display:inline-flex;border:1px solid #30435e;color:var(--cyan);border-radius:999px;font-size:10px;padding:4px 8px;letter-spacing:.06em;text-transform:uppercase;font-weight:800}.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#7486a4;font-size:11px;margin-top:24px;padding:0 3px}.loading{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.25);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.rightcol{grid-row:1}.output-box textarea{min-height:280px}.hero{grid-template-columns:1fr .7fr}}
+@media(max-width:700px){.wrap{padding:17px 12px 30px}.topbar{align-items:flex-start}.version{font-size:10px;padding:6px 8px}.hero{grid-template-columns:1fr;gap:14px}.hero h2{font-size:30px}.flow-card{padding:14px}.fields,.fields.three{grid-template-columns:1fr}.full{grid-column:auto}.check-grid{grid-template-columns:1fr}.panel{padding:16px}.output-tabs{flex-direction:column}.action-row .btn{flex:1}.output-box textarea{min-height:310px}}
+
+/* v1.1: temas, tarjetas plegables y proyectos */
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}.theme-switch{display:flex;gap:3px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.theme-choice{border:0;border-radius:8px;padding:7px 9px;color:var(--muted);background:transparent;font-size:11px;font-weight:800;white-space:nowrap}.theme-choice.active{color:var(--text);background:var(--panel2);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.project-toolbar{display:grid;grid-template-columns:minmax(150px,.5fr) minmax(0,2fr);gap:18px;align-items:start;margin:0 0 24px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow)}.project-title-block{display:flex;flex-direction:column;gap:5px;padding-top:4px}.project-title-block strong{font-size:18px}.project-title-block small,.project-status{color:var(--muted);font-size:11px}.project-kicker{font-size:10px;font-weight:900;letter-spacing:.13em;color:var(--cyan)}.project-controls{display:grid;grid-template-columns:minmax(150px,.9fr) minmax(150px,.8fr);gap:12px;align-items:end}.project-name-field,.project-select-field{min-width:0}.project-buttons{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.project-buttons .btn{padding:9px 12px}.project-status{grid-column:2;margin:-7px 0 0}.field label,.field-label{color:var(--text)}
+.collapsible-card .panel-head{margin-bottom:0;align-items:center}.collapse-toggle{flex-shrink:0;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;width:33px;height:33px;font-size:17px;display:grid;place-items:center}.panel-body{padding-top:18px}.collapsible-card.collapsed .panel-body{display:none}.collapsible-card .panel-head .collapse-toggle{margin-left:auto}.collapsible-card:not(.collapsed) .collapse-toggle{transform:rotate(0deg)}
+:root[data-theme="light"]{--bg:#f2f5fa;--panel:#ffffff;--panel2:#edf2f8;--line:#d7dfeb;--text:#172235;--muted:#61708a;--blue:#1768c4;--cyan:#087d76;--violet:#6550c8;--warning:#8c5a00;--good:#16845c;--shadow:0 14px 38px rgba(29,48,78,.09)}
+:root[data-theme="light"] body{background:radial-gradient(ellipse at 15% 0%,rgba(57,101,184,.08),transparent 32%),radial-gradient(ellipse at 90% 8%,rgba(131,88,211,.07),transparent 28%),var(--bg)}
+:root[data-theme="light"] .flow-card,:root[data-theme="light"] .panel{background:var(--panel)}
+:root[data-theme="light"] input[type=text],:root[data-theme="light"] input[type=number],:root[data-theme="light"] select,:root[data-theme="light"] textarea{background:#fbfcff;color:var(--text);border-color:#cbd5e3}
+:root[data-theme="light"] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2361708a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+:root[data-theme="light"] .field label,:root[data-theme="light"] .field-label{color:#35445d}:root[data-theme="light"] .btn-secondary{background:#e8eef7;border-color:#cbd6e5;color:#23334c}:root[data-theme="light"] .btn-ghost{color:#35445d;border-color:#cbd6e5}:root[data-theme="light"] .chip{background:#f5f8fc;border-color:#d4dce9;color:#3c4b62}:root[data-theme="light"] .chip:hover,:root[data-theme="light"] .chip.active{background:#e1ecfb;color:#184d8d}:root[data-theme="light"] .output-tabs{background:#edf2f8}:root[data-theme="light"] .tab.active{background:#d9e6f7;color:#1a3152}:root[data-theme="light"] .output-box textarea{background:#fbfcff;border-color:#ccd7e5}:root[data-theme="light"] .output-empty{border-color:#cad6e5}:root[data-theme="light"] .output-empty strong{color:#26374f}:root[data-theme="light"] .notice{background:#f2f0ff;border-color:#d8d2ff;color:#514b87}:root[data-theme="light"] .version{background:#fff}:root[data-theme="light"] .toggle{color:#34445d}:root[data-theme="light"] .panel-icon{background:#eef4fc;border-color:#d5e1f1}:root[data-theme="light"] .num{background:#e4eef9}:root[data-theme="light"] .project-toolbar{background:#fff}
+@media(max-width:900px){.project-toolbar{grid-template-columns:1fr}.project-status{grid-column:1}.project-controls{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.topbar{flex-direction:column}.header-actions{width:100%;justify-content:space-between}.theme-switch{max-width:100%}.theme-choice{padding:7px 8px}.project-controls{grid-template-columns:1fr}.project-buttons{grid-column:1}.project-status{grid-column:1}.project-buttons .btn{flex:1}}
+
+
+/* v1.2: generation controls live outside foldable cards; refined light theme */
+.generate-toolbar{border:0;border-radius:0;padding:8px 0 2px;background:transparent;box-shadow:none;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:2px 0 8px}
+.generate-intro{display:flex;flex-direction:column;gap:3px;min-width:190px}.generate-intro strong{font-size:15px}.generate-intro span{font-size:12px;color:var(--muted)}.generate-actions{margin:0;align-items:center}.generate-actions #generate{min-height:45px;padding:12px 18px}.generate-toolbar .fineprint{flex-basis:100%;margin:0}
+:root[data-theme="light"]{color-scheme:light;--bg:#f3f6fc;--panel:#ffffff;--panel2:#eaf0f8;--line:#c7d3e3;--text:#142238;--muted:#4e6078;--blue:#175dcc;--cyan:#08766d;--violet:#5845b8;--warning:#8a4b00;--good:#087b52;--shadow:0 12px 32px rgba(29,48,78,.10)}
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="light"] body{background:radial-gradient(ellipse at 12% 0%,rgba(39,103,198,.11),transparent 34%),radial-gradient(ellipse at 90% 8%,rgba(92,69,184,.08),transparent 29%),var(--bg);color:var(--text)}
+:root[data-theme="light"] .brandmark{color:#fff;box-shadow:0 5px 16px rgba(23,93,204,.18)}
+:root[data-theme="light"] .eyebrow{color:#08766d}
+:root[data-theme="light"] .gradient-text{background-image:linear-gradient(90deg,#08766d 0%,#175dcc 52%,#5845b8 100%)}
+:root[data-theme="light"] .version{background:#fff;border-color:#c7d3e3;color:#344861}
+:root[data-theme="light"] .flow-card{background:linear-gradient(135deg,#eaf2ff,#ffffff);border-color:#c6d6ee}
+:root[data-theme="light"] .flow-title{color:#425671}
+:root[data-theme="light"] .flow-step{color:#1b2b43}
+:root[data-theme="light"] .num{background:#dce9fb;color:#174f9e;border:1px solid #c4d8f4}
+:root[data-theme="light"] .panel{background:#fff;border-color:#ccd7e6}
+:root[data-theme="light"] .panel-icon{background:#eaf2ff;border-color:#c8daf3;color:#174f9e}
+:root[data-theme="light"] .panel-sub{color:#53657d}
+:root[data-theme="light"] .required{color:#08766d}
+:root[data-theme="light"] .field label,:root[data-theme="light"] .field-label{color:#243750}
+:root[data-theme="light"] .field small,:root[data-theme="light"] .subtle,:root[data-theme="light"] .project-title-block small,:root[data-theme="light"] .project-status{color:#52647c}
+:root[data-theme="light"] input[type="text"],:root[data-theme="light"] input[type="number"],:root[data-theme="light"] select,:root[data-theme="light"] textarea{background:#fff;color:#142238;border-color:#b9c8dc;box-shadow:inset 0 1px 2px rgba(23,45,78,.025)}
+:root[data-theme="light"] input::placeholder,:root[data-theme="light"] textarea::placeholder{color:#697b93;opacity:1}
+:root[data-theme="light"] input:focus,:root[data-theme="light"] select:focus,:root[data-theme="light"] textarea:focus{border-color:#175dcc;box-shadow:0 0 0 3px rgba(23,93,204,.16)}
+:root[data-theme="light"] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234e6078' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+:root[data-theme="light"] .toggle{color:#293c55}
+:root[data-theme="light"] .chip{background:#f7f9fd;border-color:#c4d0e0;color:#334861}
+:root[data-theme="light"] .chip:hover,:root[data-theme="light"] .chip.active{background:#dceaff;border-color:#175dcc;color:#173e78}
+:root[data-theme="light"] .btn-primary{background:linear-gradient(100deg,#175dcc,#354bd3);color:#fff;box-shadow:0 7px 18px rgba(23,93,204,.2)}
+:root[data-theme="light"] .btn-secondary{background:#e5edf8;border-color:#b9cbe2;color:#1d3555}
+:root[data-theme="light"] .btn-ghost{background:#fff;border-color:#bac8da;color:#344a64}
+:root[data-theme="light"] .btn-success{background:#d9f4e8;border-color:#83c9ac;color:#145e43}
+:root[data-theme="light"] .theme-switch{background:#e6edf7;border-color:#c4d0e0}
+:root[data-theme="light"] .theme-choice{color:#40536c}
+:root[data-theme="light"] .theme-choice.active{background:#fff;color:#153960;box-shadow:0 1px 4px rgba(20,40,70,.16)}
+:root[data-theme="light"] .collapse-toggle{background:#e8eff9;border-color:#c5d2e3;color:#203753}
+:root[data-theme="light"] .output-tabs{background:#e8eef7}
+:root[data-theme="light"] .tab{color:#4d6079}
+:root[data-theme="light"] .tab.active{background:#d3e3fb;color:#163d78}
+:root[data-theme="light"] .output-box textarea{background:#fff;color:#17263d;border-color:#bac9dc}
+:root[data-theme="light"] .output-empty{border-color:#b9c9dc;background:#f8faff;color:#52647c}
+:root[data-theme="light"] .output-empty strong{color:#192d47}
+:root[data-theme="light"] .notice{background:#edf1ff;border-color:#c9d2ff;color:#37376f}
+:root[data-theme="light"] .mini-pill{border-color:#a8c9e9;color:#174f9e;background:#f1f7ff}
+:root[data-theme="light"] .project-toolbar{background:#fff;border-color:#ccd7e6}
+:root[data-theme="light"] .project-kicker{color:#08766d}
+:root[data-theme="light"] .generate-toolbar{background:transparent;border-color:transparent;box-shadow:none}
+:root[data-theme="light"] .generate-intro strong{color:#172b46}
+:root[data-theme="light"] .fineprint,:root[data-theme="light"] .footer{color:#52647c}
+:root[data-theme="light"] .status{color:#52647c}
+:root[data-theme="light"] .status.error{color:#b42318}
+@media(max-width:700px){.generate-toolbar{align-items:stretch;padding:16px}.generate-actions{width:100%}.generate-actions .btn{flex:1}.generate-intro{min-width:0}}
+
+
+
+/* v1.3: cabecera simplificada y jerarquía visual redistribuida */
+.topbar{
+  display:grid;
+  grid-template-columns:minmax(250px,1fr) auto;
+  align-items:center;
+  gap:24px;
+  margin-bottom:16px;
+  padding:0 0 18px;
+  border-bottom:1px solid var(--line)
+}
+.brand{min-width:0}
+.brand-copy{min-width:0}
+.eyebrow{font-size:10px;letter-spacing:.14em}
+.brand h1{font-size:clamp(23px,2.5vw,31px)}
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:14px;min-width:0}
+.theme-control{display:flex;align-items:center;gap:9px}
+.theme-label{font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--muted)}
+.theme-switch{flex-shrink:0}
+.version{background:var(--panel);font-size:11px}
+.workflow-strip{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:center;
+  margin:0 0 24px;
+  padding:13px 14px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--panel);
+  box-shadow:var(--shadow)
+}
+.workflow-item{display:flex;align-items:center;gap:11px;min-width:0;padding:5px 20px;border-right:1px solid var(--line)}
+.workflow-item:first-child{padding-left:8px}
+.workflow-item:last-child{border-right:0;padding-right:8px}
+.workflow-number{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);color:var(--blue);font-size:11px;font-weight:900}
+.workflow-copy{display:flex;flex-direction:column;min-width:0;gap:1px}
+.workflow-copy strong{font-size:12px;color:var(--text);line-height:1.35}
+.workflow-copy span{font-size:11px;color:var(--muted);line-height:1.4}
+:root[data-theme="light"] .workflow-strip{background:#fff;border-color:#c7d3e3}
+:root[data-theme="light"] .workflow-item{border-color:#d3dce8}
+:root[data-theme="light"] .workflow-number{background:#eaf2ff;border-color:#c8daf3;color:#174f9e}
+@media(max-width:900px){
+  .topbar{grid-template-columns:1fr;gap:16px}
+  .header-actions{justify-content:space-between}
+}
+@media(max-width:700px){
+  .topbar{padding-bottom:15px;gap:14px}
+  .header-actions{align-items:flex-start;flex-direction:column;gap:10px}
+  .theme-control{width:100%;justify-content:space-between}
+  .theme-label{flex-shrink:0}
+  .theme-switch{max-width:100%}
+  .version{align-self:flex-start}
+  .workflow-strip{grid-template-columns:1fr;padding:7px 14px;margin-bottom:18px}
+  .workflow-item,.workflow-item:first-child,.workflow-item:last-child{padding:10px 3px;border-right:0;border-bottom:1px solid var(--line)}
+  .workflow-item:last-child{border-bottom:0}
+}
+
+
+.format-variable-open{align-self:flex-start;margin-top:2px;padding:7px 10px;font-size:11px}
+/* v1.4: modal de variables contextuales por tipo de contenido */
+.modal-backdrop{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,10,22,.72);backdrop-filter:blur(7px)}
+.modal-backdrop.hidden{display:none!important}
+.cv-modal{width:min(760px,100%);max-height:min(86vh,900px);overflow:auto;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--text);box-shadow:0 28px 100px rgba(0,0,0,.38)}
+.cv-modal-head{display:flex;align-items:flex-start;gap:14px;padding:22px 24px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:2}
+.cv-modal-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;font-size:20px;flex-shrink:0}
+.cv-modal-head-copy{flex:1;min-width:0}.cv-modal-kicker{margin:0 0 5px;color:var(--cyan);font-weight:900;letter-spacing:.12em;font-size:10px;text-transform:uppercase}.cv-modal h2{margin:0;font-size:clamp(20px,3vw,27px);line-height:1.2;letter-spacing:-.03em}.cv-modal-desc{margin:7px 0 0;color:var(--muted);font-size:13px;max-width:620px}
+.cv-modal-close{flex-shrink:0;width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font-size:22px;line-height:1}
+.cv-modal-body{padding:22px 24px 8px}.cv-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.cv-field{display:flex;flex-direction:column;gap:7px;min-width:0}.cv-field.full{grid-column:1/-1}.cv-field label{font-size:12px;font-weight:800;color:var(--text)}.cv-field small{font-size:11px;color:var(--muted)}.cv-field input,.cv-field select,.cv-field textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--text);padding:11px 12px;font:inherit;font-size:13px;outline:none}.cv-field textarea{min-height:94px;resize:vertical}.cv-field input:focus,.cv-field select:focus,.cv-field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(92,157,255,.16)}
+.cv-modal-foot{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 24px 22px;border-top:1px solid var(--line);margin-top:18px}.cv-modal-foot p{margin:0;max-width:290px;color:var(--muted);font-size:11px}.cv-modal-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.cv-modal-actions .btn{white-space:nowrap}
+body.modal-open{overflow:hidden}
+:root[data-theme="light"] .cv-modal{background:#fff;border-color:#c7d3e3}:root[data-theme="light"] .cv-modal-head{background:#fff}:root[data-theme="light"] .cv-modal-close{background:#edf3fb;color:#1d3555;border-color:#c4d2e5}:root[data-theme="light"] .cv-modal-foot{border-color:#d3deeb}:root[data-theme="light"] .cv-field input,:root[data-theme="light"] .cv-field select,:root[data-theme="light"] .cv-field textarea{background:#fbfdff;border-color:#b9c8dc;color:#142238}
+@media(max-width:600px){.modal-backdrop{padding:9px;align-items:flex-end}.cv-modal{max-height:92vh;border-radius:18px}.cv-modal-head{padding:18px 16px 14px}.cv-modal-body{padding:17px 16px 5px}.cv-fields{grid-template-columns:1fr;gap:13px}.cv-field.full{grid-column:auto}.cv-modal-foot{padding:15px 16px 18px;align-items:stretch;flex-direction:column}.cv-modal-foot p{max-width:none}.cv-modal-actions{width:100%}.cv-modal-actions .btn{flex:1}}
+
+
+/* v1.5: clear-form action in the application header */
+.header-reset{white-space:nowrap;padding:9px 12px;border-color:var(--line);color:var(--text);background:var(--panel);align-self:center}
+.header-reset:hover{border-color:var(--blue);background:var(--panel2)}
+@media(max-width:700px){.header-reset{margin-right:auto;padding:8px 10px;font-size:12px}}
+
+/* Prompt Studio Social v2.0 — layout and interaction refinements */
+:root { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+html, body { width:100%; min-width:0; overflow-x:hidden; }
+.wrap { width:min(100%, 1560px); min-width:0; }
+.layout { grid-template-columns:minmax(0, 1.12fr) minmax(320px, .88fr); gap:clamp(14px, 2vw, 24px); }
+.leftcol, .rightcol, .panel, .panel-body, .field, .fields, .project-toolbar, .project-controls { min-width:0; }
+.panel-body { min-width:0; }
+.fields, .fields.three { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.field input, .field select, .field textarea, .cv-field input, .cv-field select, .cv-field textarea { max-width:100%; min-width:0; }
+#formatHint, .format-hint { display:block; color:var(--muted); font-size:11px; line-height:1.55; margin-top:3px; }
+#formatSizeHint { margin:9px 2px 0; }
+#ratioChips { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:8px; }
+#ratioChips .ratio-chip { border-radius:12px; display:flex; flex-direction:column; align-items:flex-start; gap:3px; min-width:0; padding:10px 12px; text-align:left; white-space:normal; }
+#ratioChips .ratio-chip strong { font-size:13px; }
+#ratioChips .ratio-chip span { font-size:11px; line-height:1.3; opacity:.92; }
+#ratioChips .ratio-chip small { font-size:10px; color:var(--muted); }
+#ratioChips .ratio-chip.active small { color:inherit; opacity:.85; }
+.custom-size-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto; gap:8px; align-items:center; margin-top:12px; }
+.custom-size-label { grid-column:1/-1; font-size:11px; font-weight:800; color:var(--muted); }
+.custom-size-row input { min-width:0; width:100%; }
+#customEngineField { margin-top:10px; }
+#customEngineField.hidden { display:none!important; }
+#durationField, #cameraField { min-width:0; }
+.generate-toolbar { position:relative; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+.modal-backdrop { overscroll-behavior:contain; }
+.cv-modal { width:min(820px,100%); }
+.cv-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.chip { max-width:100%; }
+#appliedChips .chip { overflow-wrap:anywhere; }
+.project-buttons { display:flex; flex-wrap:wrap; gap:8px; }
+.project-buttons .btn { flex:1 1 auto; }
+.action-row .btn { min-width:0; }
+.output-box textarea { width:100%; min-width:0; overflow-wrap:anywhere; }
+@media (max-width: 1120px) {
+  .layout { grid-template-columns:minmax(0,1fr); }
+  .rightcol { grid-row:auto; }
+  .rightcol #outputPanel { order:0; }
+  .output-box textarea { min-height:300px; }
+}
+@media (max-width: 760px) {
+  .wrap { padding:15px 12px 28px; }
+  .topbar { display:flex; flex-direction:column; align-items:stretch; gap:12px; }
+  .header-actions { width:100%; display:flex; flex-wrap:wrap; align-items:center; gap:9px; }
+  .header-reset { margin-right:auto; }
+  .theme-control { width:100%; justify-content:space-between; }
+  .theme-switch { flex:1; display:flex; justify-content:space-between; }
+  .theme-choice { flex:1; padding:8px 6px; font-size:11px; }
+  .version { align-self:flex-start; }
+  .workflow-strip { grid-template-columns:1fr; }
+  .workflow-item { border-right:0; border-bottom:1px solid var(--line); padding:9px 3px; }
+  .workflow-item:last-child { border-bottom:0; }
+  .project-controls { grid-template-columns:minmax(0,1fr); }
+  .project-buttons { grid-column:1; display:grid; grid-template-columns:1fr; }
+  .project-status { grid-column:1; }
+  .fields, .fields.three, .check-grid { grid-template-columns:minmax(0,1fr); }
+  .full { grid-column:auto; }
+  .custom-size-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .custom-size-label { grid-column:1/-1; }
+  .custom-size-row .btn { grid-column:auto; width:100%; }
+  #ratioChips { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .action-row { gap:7px; }
+  .action-row .btn { flex:1 1 145px; }
+  .output-label { align-items:flex-start; flex-direction:column; gap:6px; }
+  .cv-fields { grid-template-columns:minmax(0,1fr); }
+  .cv-field.full { grid-column:auto; }
+  .cv-modal { max-height:92vh; border-radius:17px; }
+  .cv-modal-head { padding:16px 15px 13px; }
+  .cv-modal-body { padding:16px 15px 5px; }
+  .cv-modal-foot { padding:14px 15px 16px; align-items:stretch; flex-direction:column; }
+  .cv-modal-actions { width:100%; }
+  .cv-modal-actions .btn { flex:1; white-space:normal; }
+}
+@media (max-width: 380px) {
+  .brand h1 { font-size:22px; }
+  #ratioChips { grid-template-columns:1fr; }
+  .theme-label { display:none; }
+  .theme-control { gap:0; }
+  .panel { padding:14px; }
+  .action-row .btn { flex-basis:100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+<div class="brand">
+<div aria-hidden="true" class="brandmark">✳</div>
+<div class="brand-copy">
+<div class="eyebrow">OPTIMIZADOR DE PROMPTS</div>
+<h1>Prompt Studio <span class="gradient-text">Social</span> <span class="app-version">v2.0</span></h1>
+</div>
+</div>
+<div class="header-actions">
+<button class="btn btn-ghost header-reset" id="reset" title="Limpiar todos los campos del formulario" type="button">↺ Limpiar campos</button>
+<div class="theme-control">
+<span class="theme-label">TEMA</span>
+<div aria-label="Tema de interfaz" class="theme-switch" role="group">
+<button aria-label="Tema claro" class="theme-choice" data-theme-choice="light" title="Tema claro" type="button">☀ Claro</button>
+<button aria-label="Tema oscuro" class="theme-choice" data-theme-choice="dark" title="Tema oscuro" type="button">☾ Oscuro</button>
+<button aria-label="Tema del sistema" class="theme-choice active" data-theme-choice="system" title="Usar tema del sistema" type="button">▧ Sistema</button>
+</div>
+</div>
+<div class="version">BUILDER <strong>v2.0</strong></div>
+</div>
+</header>
+<section aria-label="Flujo de trabajo" class="workflow-strip">
+<div class="workflow-item">
+<span class="workflow-number">01</span>
+<div class="workflow-copy"><strong>Describe</strong><span>Idea o contenido</span></div>
+</div>
+<div class="workflow-item">
+<span class="workflow-number">02</span>
+<div class="workflow-copy"><strong>Configura</strong><span>Formato, estilo y motor de IA</span></div>
+</div>
+<div class="workflow-item">
+<span class="workflow-number">03</span>
+<div class="workflow-copy"><strong>Genera y utiliza</strong><span>Optimiza, traduce y copia</span></div>
+</div>
+</section>
+<section aria-label="Gestión de proyectos" class="project-toolbar">
+<div class="project-title-block">
+<span class="project-kicker">ESPACIO DE TRABAJO</span>
+<strong>Proyectos</strong>
+<small>Organiza tus briefs. Guarda una copia JSON en la ubicación que el navegador permita.</small>
+</div>
+<div class="project-controls">
+<div class="field project-name-field"><label for="projectName">Nombre del proyecto</label><input id="projectName" placeholder="Ej.: Campaña de prevención" type="text" value=""/></div>
+<div class="field project-select-field"><label for="projectSelect">Proyecto actual</label><select aria-label="Seleccionar proyecto" id="projectSelect"></select></div>
+<div class="project-buttons">
+<button class="btn btn-secondary" id="newProject" type="button">＋ Nuevo Proyecto</button>
+<button class="btn btn-primary" id="saveLocal" type="button">▣ Guardar proyecto JSON</button>
+<button class="btn btn-ghost" id="openProject" type="button">↥ Abrir proyecto</button>
+<input accept="application/json,.json" hidden="" id="projectFile" type="file"/>
+</div>
+</div>
+<p class="project-status" id="projectStatus" role="status">Los proyectos se pueden conservar en este navegador y guardar como archivos JSON.</p>
+</section>
+<main class="layout">
+<div class="leftcol">
+<section class="panel">
+<div class="panel-head"><div class="panel-title"><div class="panel-icon">01</div><div><h3>Idea y objetivo</h3><p class="panel-sub">El punto de partida de tu contenido.</p></div></div><span class="required">● Campo principal</span></div>
+<div class="field"><div class="control-row"><label for="topic">¿Qué quieres crear? *</label><span class="subtle counter" id="topicCount">0 caracteres</span></div><textarea id="topic" placeholder="Ej.: Una infografía que explique qué hacer durante un sismo, con pasos simples y lenguaje accesible para familias."></textarea><small>Escribe una idea breve o pega un borrador. El optimizador la convertirá en instrucciones más concretas.</small></div>
+<div class="divider"></div>
+<div class="fields">
+<div class="field"><label for="goal">Objetivo del contenido</label><select id="goal"><option data-empty-placeholder="" disabled="" selected="" value="">Selecciona un objetivo de contenido…</option><option value="educar y explicar con claridad">Educar / explicar</option><option value="generar interacción y conversación">Interacción</option><option value="captar clientes potenciales y consultas">Captar leads</option><option value="promover una oferta o servicio">Promoción / ventas</option><option value="fortalecer reconocimiento de marca">Reconocimiento de marca</option><option value="entretener y retener la atención">Entretenimiento</option><option value="informar sobre una alerta o tema urgente">Información urgente</option></select></div>
+<div class="field"><label for="campaignGoal">Objetivo de campaña</label><select id="campaignGoal"><option data-empty-placeholder="" disabled="" selected="" value="">Selecciona un objetivo de campaña…</option>
+<option value="awareness y alcance de marca">Reconocimiento y alcance</option><option value="aumentar interacción, comentarios y compartidos">Interacción y comunidad</option><option value="captar leads y solicitudes de información">Generación de leads</option><option value="conversiones, ventas o reservas">Ventas / conversiones</option><option value="llevar tráfico cualificado a una web o landing page">Tráfico web</option><option value="lanzar un producto, servicio o evento">Lanzamiento</option><option value="conseguir registros e inscripciones">Registros e inscripciones</option><option value="educar y nutrir a una audiencia antes de una decisión">Educación y consideración</option><option value="fidelizar clientes y promover recurrencia">Fidelización</option><option value="generar prueba social, testimonios o contenido de usuarios">Prueba social / UGC</option><option value="fortalecer confianza y reputación">Confianza y reputación</option><option value="comunicar una alerta o instrucción urgente con claridad">Comunicación de emergencia</option><option value="reclutar personal, instructores o colaboradores">Reclutamiento</option><option value="promover una causa, campaña pública o iniciativa comunitaria">Causa / campaña pública</option>
+</select></div>
+<div class="field"><label for="contentLanguage">Idioma del contenido final</label><select id="contentLanguage"><option data-empty-placeholder="" disabled="" selected="" value="">Selecciona el idioma final…</option><option value="español latinoamericano neutro">Español latinoamericano</option><option value="inglés internacional natural">Inglés</option><option value="portugués brasileño natural">Portugués (Brasil)</option><option value="francés internacional natural">Francés</option><option value="italiano natural">Italiano</option><option value="alemán natural">Alemán</option><option value="chino simplificado natural">Chino simplificado</option><option value="japonés natural">Japonés</option><option value="coreano natural">Coreano</option><option value="árabe moderno estándar">Árabe</option><option value="español de España">Español (España)</option><option value="español mexicano">Español (México)</option><option value="español rioplatense">Español (Río de la Plata)</option><option value="idioma más adecuado para la audiencia, indicado y justificado en la respuesta">Determinar según audiencia</option></select></div>
+<div class="field"><label for="copyLength">Extensión del copy</label><select id="copyLength"><option data-empty-placeholder="" disabled="" selected="" value="">Selecciona la extensión del copy…</option><option value="microcopy: una frase breve o titular de hasta 10 palabras">Microcopy · muy breve</option><option value="copy corto: 1–2 frases concisas, aproximadamente 20–50 palabras">Corto · 20–50 palabras</option><option value="copy estándar: aproximadamente 50–100 palabras, con gancho y CTA">Estándar · 50–100 palabras</option><option value="copy largo: aproximadamente 100–200 palabras, con contexto y beneficios">Largo · 100–200 palabras</option><option value="copy extenso: aproximadamente 200–350 palabras, con desarrollo, detalles y CTA">Extenso · 200–350 palabras</option><option value="longitud adaptativa según plataforma, objetivo y complejidad; indicar la extensión propuesta">Adaptativo según plataforma</option><option value="no redactar copy; producir únicamente las instrucciones visuales o técnicas solicitadas">Sin copy</option></select></div>
+<div class="field"><label for="platform">Red social principal</label><select id="platform"><option data-empty-placeholder="" disabled="" selected="" value="">Selecciona una red social…</option><option value="Instagram">Instagram</option><option value="TikTok">TikTok</option><option value="Facebook">Facebook</option><option value="LinkedIn">LinkedIn</option><option value="YouTube">YouTube</option><option value="Pinterest">Pinterest</option><option value="X">X</option><option value="multi-plataforma, adaptable a varias redes sociales">Varias plataformas</option></select></div>
+<div class="field"><label for="format">Tipo de contenido</label><select id="format"><option data-empty-placeholder="" disabled="" selected="" value="">Selecciona un tipo de contenido…</option><option data-content-key="feed" value="imagen para publicación del feed">Imagen para feed</option><option data-content-key="carousel" value="carrusel de varias diapositivas">Carrusel</option><option data-content-key="infographic" value="infografía informativa">Infografía</option><option data-content-key="reel" value="video vertical corto para Reel o TikTok">Reel / TikTok</option><option data-content-key="story" value="historia vertical para redes sociales">Historia / Story</option><option data-content-key="script" value="guion para video corto, con voz en off y escenas">Guion de video corto</option><option data-content-key="textpost" value="publicación de texto para redes sociales">Post de texto</option><option data-content-key="ad" value="anuncio publicitario para redes sociales">Anuncio publicitario</option><option data-content-key="thumbnail" value="miniatura para video de YouTube">Miniatura YouTube</option><option data-content-key="pinterest" value="conjunto de imágenes para un pin de Pinterest">Pin de Pinterest</option></select><button aria-controls="contentVarsModal" aria-haspopup="dialog" class="btn btn-ghost format-variable-open" id="editContentVars" type="button">⚙ Configurar variables de este formato</button><small class="format-hint" id="formatHint">Selecciona un formato para cargar variables específicas y sugerencias de tamaño.</small></div>
+<div class="field"><label for="engine">Motor de IA a optimizar</label><select aria-label="Motor de IA a optimizar" id="engine"><option value="chatgpt">ChatGPT / OpenAI</option></select></div><div class="field hidden" id="customEngineField"><label for="customEngine">Nombre del motor / modelo personalizado</label><input id="customEngine" placeholder="Ej.: modelo, versión, endpoint o herramienta específica" type="text"/><small>Se incluirá en el prompt sin asumir parámetros que no hayas indicado.</small></div>
+</div>
+<div class="divider"></div>
+<div class="field"><label>Atajos de formato</label><div class="chips" id="ratioChips"></div><p class="format-hint" id="formatSizeHint">Los tamaños son presets de trabajo; verifica las especificaciones y zonas seguras de cada ubicación antes de publicar.</p><div class="custom-size-row"><span class="custom-size-label">Tamaño personalizado (px)</span><input id="customWidth" inputmode="numeric" max="20000" min="1" placeholder="Ancho" type="number"/><input id="customHeight" inputmode="numeric" max="20000" min="1" placeholder="Alto" type="number"/><button class="btn btn-secondary" id="applyCustomRatio" type="button">Aplicar tamaño</button><button class="btn btn-ghost" id="clearCustomRatio" type="button">Quitar</button></div></div>
+</section>
+<section class="panel">
+<div class="panel-head"><div class="panel-title"><div class="panel-icon">02</div><div><h3>Dirección creativa</h3><p class="panel-sub">Define el tono, la audiencia y el aspecto visual.</p></div></div><span class="mini-pill">Variables guiadas</span></div>
+<div class="fields">
+<div class="field"><label for="style">Estilo visual o narrativo</label><select id="style"><option data-empty-placeholder="" disabled="" selected="" value="">Selecciona un estilo…</option><option value="fotografía documental realista, natural y creíble">Fotografía documental realista</option><option value="editorial profesional, limpio y de alto contraste">Editorial profesional</option><option value="cinematográfico, con iluminación dramática y profundidad">Cinematográfico</option><option value="minimalista, ordenado y con mucho espacio negativo">Minimalista</option><option value="abstracto contemporáneo, geométrico y dinámico">Abstracto contemporáneo</option><option value="ilustración digital detallada y original">Ilustración digital</option><option value="infografía editorial con jerarquía visual muy clara">Infografía editorial</option><option value="3D estilizado, materiales definidos y luz de estudio">3D estilizado</option><option value="collage editorial con texturas y capas gráficas">Collage editorial</option><option value="corporativo moderno, confiable y sobrio">Corporativo moderno</option><option value="realismo de producto, fotografía de estudio premium">Producto / estudio</option><option value="tipográfico, basado en formas y letras expresivas">Tipográfico</option></select></div>
+<div class="field"><label for="tone">Tono de comunicación</label><select id="tone"><option data-empty-placeholder="" disabled="" selected="" value="">Selecciona un tono…</option><option value="claro, práctico y cercano">Claro y cercano</option><option value="profesional, preciso y confiable">Profesional</option><option value="enérgico, directo y dinámico">Enérgico</option><option value="empático, humano y tranquilizador">Empático</option><option value="didáctico, paso a paso y fácil de recordar">Didáctico</option><option value="premium, elegante y selectivo">Premium</option><option value="urgente, responsable y orientado a la acción">Urgente y responsable</option><option value="creativo, ingenioso y sorprendente">Creativo</option></select></div>
+<div class="field"><label for="audience">Audiencia principal</label><select id="audience"><option data-empty-placeholder="" disabled="" selected="" value="">Selecciona una audiencia…</option><option value="público general, con distintos niveles de conocimiento">Público general</option><option value="profesionales y responsables de empresas">Profesionales / empresas</option><option value="jóvenes y adultos usuarios de redes sociales">Jóvenes y adultos</option><option value="familias y comunidades residenciales">Familias / comunidades</option><option value="estudiantes y docentes">Estudiantes / docentes</option><option value="personal técnico especializado">Personal técnico especializado</option><option value="clientes potenciales interesados en el servicio">Clientes potenciales</option><option value="audiencia que necesita instrucciones accesibles y muy visuales">Audiencia principiante</option><option value="__other__">Otro · especificar manualmente</option></select></div><div class="field full hidden" id="audienceCustomField"><label for="audienceCustom">Describe la audiencia principal</label><input id="audienceCustom" placeholder="Ej.: entrenadores y administradores de gimnasios en Panamá" type="text"/><small>Este texto sustituirá la opción genérica «Otro» en el prompt.</small></div>
+<div class="field"><label for="detail">Nivel de detalle</label><div class="range-wrap"><input disabled="" id="detail" max="5" min="1" type="range" value="3"/><span class="range-value" id="detailValue">3 · Medio</span></div></div>
+<div class="field"><label for="palette">Colores o identidad visual</label><input id="palette" placeholder="Ej.: azul profundo, verde, blanco y negro" type="text"/></div>
+<div class="field"><label for="brand">Marca / elementos propios</label><input id="brand" placeholder="Ej.: SafetyPro; incluir área para logotipo" type="text"/></div>
+<div class="field full"><label for="mustInclude">Elementos que deben aparecer</label><input id="mustInclude" placeholder="Ej.: título breve, tres pasos, iconos sencillos, llamada a la acción" type="text"/></div>
+<div class="field full"><label for="avoid">Elementos que se deben evitar</label><input id="avoid" placeholder="Ej.: texto ilegible, marcas ajenas, exceso de elementos, gore" type="text"/></div>
+</div>
+<div class="divider"></div>
+<div class="field"><label>Opciones adicionales</label><div class="check-grid">
+<label class="toggle"><input id="spellText" type="checkbox"/><span>Priorizar texto legible y jerarquía clara (cuando aplique).</span></label>
+<label class="toggle"><input id="noLogo" type="checkbox"/><span>No inventar logotipos ni marcas registradas.</span></label>
+<label class="toggle"><input id="mobileFirst" type="checkbox"/><span>Diseñar primero para visualización móvil.</span></label>
+<label class="toggle"><input id="accessibility" type="checkbox"/><span>Alto contraste y lectura accesible.</span></label>
+<label class="toggle"><input id="original" type="checkbox"/><span>Resultado original, evitar imitaciones directas de artistas o marcas.</span></label>
+<label class="toggle"><input id="negativePrompt" type="checkbox"/><span>Crear un bloque separado de prompt negativo, si el motor lo admite.</span></label>
+</div></div>
+</section>
+<section class="panel">
+<div class="panel-head"><div class="panel-title"><div class="panel-icon">03</div><div><h3>Detalles de producción</h3><p class="panel-sub">Añade requisitos específicos para tu publicación.</p></div></div></div>
+<div class="fields">
+<div class="field"><label for="duration">Duración del video (si aplica)</label><select id="duration"><option data-empty-placeholder="" disabled="" selected="" value="">Selecciona una duración (opcional)…</option><option value="sin duración específica">No aplica / sin especificar</option><option value="6–10 segundos">6–10 segundos</option><option value="15 segundos">15 segundos</option><option value="30 segundos">30 segundos</option><option value="45–60 segundos">45–60 segundos</option><option value="60–90 segundos">60–90 segundos</option></select></div>
+<div class="field"><label for="camera">Cámara / movimiento (si aplica)</label><select id="camera"><option data-empty-placeholder="" disabled="" selected="" value="">Selecciona un movimiento de cámara (opcional)…</option><option value="movimiento de cámara natural y estable, adecuado a la escena">Natural y estable</option><option value="plano fijo con composición controlada">Plano fijo</option><option value="acercamiento lento y cinematográfico">Acercamiento lento</option><option value="travelling suave que revela la escena">Travelling suave</option><option value="cámara en mano documental, controlada y realista">Documental en mano</option><option value="cortes dinámicos y encuadres variados">Cortes dinámicos</option><option value="vista cenital para mostrar elementos ordenados">Vista cenital</option></select></div>
+<div class="field full"><label for="cta">Llamada a la acción / cierre</label><input id="cta" placeholder="Ej.: Guarda esta publicación, solicita información o comparte con tu equipo" type="text"/></div>
+<div class="field"><label for="sourcePlacement">Incluir fuentes de información</label><select id="sourcePlacement"><option data-empty-placeholder="" disabled="" selected="" value="">Selecciona dónde mostrar las fuentes…</option><option value="image">En la imagen / pieza gráfica</option><option value="copy">En el copy / descripción</option><option value="both">En la imagen y en el copy</option></select><small>Define dónde deben aparecer las referencias verificables.</small></div>
+<div class="field full hidden" id="sourceDetailsField"><label for="sourceDetails">Fuentes, instituciones o referencias</label><textarea id="sourceDetails" placeholder="Incluye enlaces, publicaciones, autores, instituciones o normas que deben consultarse. Si no aportas fuentes, solicita referencias verificables y no inventes citas." rows="3"></textarea></div>
+<div class="field full"><label for="notes">Instrucciones adicionales</label><textarea id="notes" placeholder="Datos obligatorios, guion de voz, estructura por diapositiva, texto exacto, restricciones…" style="min-height:85px"></textarea></div>
+</div>
+</section>
+<section aria-label="Acciones del prompt" class="generate-toolbar">
+<div class="generate-intro"><strong>¿Listo para producir?</strong><span>Genera el prompt con las variables y requisitos seleccionados.</span></div>
+<div class="action-row generate-actions"><button class="btn btn-primary" id="generate" type="button">✳ Generar prompt optimizado</button></div>
+<p class="fineprint">La herramienta estructura las instrucciones a partir de tus selecciones. No genera la imagen o el video; el prompt resultante se utiliza en el motor elegido.</p>
+</section>
+</div>
+<div class="rightcol">
+<section class="panel" id="outputPanel">
+<div class="panel-head"><div class="panel-title"><div class="panel-icon">04</div><div><h3>Prompt optimizado</h3><p class="panel-sub">Resultado listo para copiar y pegar.</p></div></div><span class="mini-pill" id="engineBadge">ES · SIN GENERAR</span></div>
+<div class="output-tabs"><button class="tab active" data-tab="es">Prompt en español</button><button class="tab" data-tab="en">English version</button></div>
+<div class="output-label"><label class="field-label" for="output" id="outLabel">PROMPT · ESPAÑOL</label><span class="status" id="status"><i class="status-dot"></i><span>Esperando tu idea</span></span></div>
+<div class="output-empty" id="emptyState"><div class="spark">✳</div><strong>Tu prompt aparecerá aquí</strong><p>Completa la idea, selecciona el motor de IA y pulsa “Generar prompt optimizado”.</p></div>
+<div class="output-box hidden" id="outputBox"><textarea aria-label="Prompt en español" id="output" placeholder="El prompt aparecerá aquí..." spellcheck="false"></textarea></div>
+<div class="notice" id="engineNote">Selecciona un motor para ajustar el lenguaje, la estructura y las instrucciones específicas del prompt.</div>
+<div class="action-row"><button class="btn btn-secondary" disabled="" id="translate">⇄ Traducir al inglés</button><button class="btn btn-success" disabled="" id="copy">Copiar prompt</button><button class="btn btn-ghost" disabled="" id="download">Descargar .txt</button><button class="btn btn-ghost" disabled="" id="downloadJsonPrompt">Descargar prompt .json</button></div>
+<p class="fineprint">La traducción automática utiliza un servicio externo y requiere conexión a internet. Evita incluir información confidencial en los prompts.</p>
+</section>
+<section class="panel">
+<div class="panel-head"><div class="panel-title"><div class="panel-icon">i</div><div><h3>Guía rápida del motor</h3><p class="panel-sub">El enfoque cambia según el generador seleccionado.</p></div></div></div>
+<div class="subtle" id="engineGuide">El prompt se estructurará según el motor de IA seleccionado. Incluye la idea principal, el formato, el contexto y las restricciones que correspondan.</div>
+<div class="divider"></div>
+<div class="field"><label>Variables aplicadas al prompt</label><div class="chips" id="appliedChips"><span class="chip">Formato</span><span class="chip">Plataforma</span><span class="chip">Estilo</span><span class="chip">Audiencia</span><span class="chip">Objetivo</span></div></div>
+</section>
+</div>
+</main>
+<div aria-describedby="cvDescription" aria-labelledby="cvTitle" aria-modal="true" class="modal-backdrop hidden" id="contentVarsModal" role="dialog">
+<div class="cv-modal" role="document">
+<div class="cv-modal-head">
+<div aria-hidden="true" class="cv-modal-icon">✦</div>
+<div class="cv-modal-head-copy"><p class="cv-modal-kicker" id="cvKicker">VARIABLES DEL CONTENIDO</p><h2 id="cvTitle">Personaliza tu contenido</h2><p class="cv-modal-desc" id="cvDescription">Completa los detalles que harán el prompt más preciso.</p></div>
+<button aria-label="Cerrar ventana" class="cv-modal-close" id="cvClose" type="button">×</button>
+</div>
+<div class="cv-modal-body"><div class="cv-fields" id="cvFields"></div></div>
+<div class="cv-modal-foot"><p id="cvHelp">Los campos cambian según el formato seleccionado. Solo se incorporarán al prompt las variables que completes.</p><div class="cv-modal-actions"><button class="btn btn-ghost" id="cvSkip" type="button">Continuar sin variables</button><button class="btn btn-primary" id="cvApply" type="button">Aplicar variables</button></div></div>
+</div>
+</div>
+<footer class="footer">Prompt Studio Social · Versión 2.0 · Aplicación estática para GitHub Pages · Los proyectos se almacenan localmente en tu navegador.</footer>
+</div>
+
+<script>(() => {
+  'use strict';
+
+  const APP_VERSION = '2.0';
+  const $ = (id) => document.getElementById(id);
+  const safeParse = (raw, fallback) => { try { return JSON.parse(raw); } catch { return fallback; } };
+  const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+  const slugify = (value) => String(value || 'proyecto').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70) || 'proyecto';
+  const deepClone = (value) => JSON.parse(JSON.stringify(value));
+  const storageGet = (key) => { try { return window.localStorage.getItem(key); } catch { return null; } };
+  const storageSet = (key, value) => { try { window.localStorage.setItem(key, value); return true; } catch { return false; } };
+
+  let aspectRatio = '';
+  let aspectDimensions = '';
+  let spanishPrompt = '';
+  let englishPrompt = '';
+  let activeTab = 'es';
+  let translated = false;
+  let contentVariables = {};
+  let projects = [];
+  let currentProjectId = '';
+
+  const projectStorageKey = 'promptStudioSocialProjects_v20';
+  const legacyStorageKeys = ['promptStudioSocialProjects_v11'];
+  const themeStorageKey = 'promptStudioTheme';
+
+  const engineCatalog = [
+    {group:'Asistentes de texto, estrategia y copy', type:'text', guide:'Estructura el brief con rol, contexto, objetivo, audiencia, tono, restricciones, criterios de calidad y formato de entrega. Solicita que declare los supuestos y no invente datos.', items:[
+      ['chatgpt','ChatGPT · OpenAI (familia GPT)'],['claude','Claude · Anthropic'],['gemini','Gemini · Google'],['copilot','Microsoft Copilot'],['perplexity','Perplexity AI'],['grok','Grok · xAI'],['deepseek','DeepSeek'],['mistral','Mistral / Le Chat'],['meta-ai','Meta AI / Llama'],['qwen','Qwen · Alibaba'],['kimi','Kimi · Moonshot AI'],['doubao','Doubao · ByteDance'],['poe','Poe · varios modelos'],['cohere','Cohere Command'],['amazon-nova','Amazon Nova'],['jasper','Jasper AI'],['copyai','Copy.ai'],['writer','Writer.com'],['notion-ai','Notion AI'],['generic-llm','Otro asistente de texto (genérico)']
+    ]},
+    {group:'Generación y edición de imágenes', type:'image', guide:'Describe sujeto, acción, contexto, composición, encuadre, iluminación, paleta, materiales y estilo. Separa el texto exacto de la imagen y las exclusiones; la compatibilidad de parámetros depende de la interfaz y la versión.', items:[
+      ['openai-image','ChatGPT Images / OpenAI Images'],['midjourney','Midjourney'],['google-image','Google Gemini · Nano Banana'],['firefly','Adobe Firefly · imagen'],['flux-sd','FLUX / Stable Diffusion / ComfyUI'],['canva','Canva AI / Magic Media'],['ideogram','Ideogram'],['recraft','Recraft'],['leonardo','Leonardo AI'],['freepik','Freepik AI Suite'],['krea','Krea AI'],['grok-image','Grok Imagine · imagen'],['reve','Reve'],['playground','Playground AI'],['microsoft-designer','Microsoft Designer / Image Creator'],['shutterstock','Shutterstock AI'],['getimg','getimg.ai'],['nightcafe','NightCafe'],['tensorart','Tensor.Art'],['adobe-express','Adobe Express · diseño'],['piclumen','PicLumen'],['openart','OpenArt'],['seaart','SeaArt AI'],['recraft-vector','Recraft · vector / SVG']
+    ]},
+    {group:'Generación de video y movimiento', type:'video', guide:'Describe sujeto, acción, entorno, progresión temporal, encuadre, cámara, iluminación, continuidad y movimiento. Una acción principal por toma suele facilitar la coherencia; duración y parámetros finales dependen del motor.', items:[
+      ['sora','OpenAI Sora'],['runway','Runway'],['veo','Google Veo'],['kling','Kling AI'],['hailuo','Hailuo AI / MiniMax'],['seedance','Seedance · ByteDance'],['pika','Pika'],['luma','Luma Dream Machine'],['pixverse','PixVerse'],['vidu','Vidu AI'],['higgsfield','Higgsfield AI'],['firefly-video','Adobe Firefly · video'],['heygen','HeyGen · avatar / video'],['synthesia','Synthesia · video con avatar'],['capcut','CapCut AI'],['invideo','InVideo AI'],['descript','Descript'],['canva-video','Canva AI · video'],['video-generic','Otro generador de video']
+    ]},
+    {group:'Voz, audio y música', type:'audio', guide:'Especifica formato, duración, idioma, intención emocional, ritmo, timbre o instrumentación, estructura y uso final. No imites la voz de una persona real sin autorización; describe características vocales generales.', items:[
+      ['elevenlabs','ElevenLabs · voz y audio'],['suno','Suno · música'],['udio','Udio · música'],['stable-audio','Stable Audio'],['adobe-podcast','Adobe Podcast / Enhance Speech'],['google-musicfx','Google MusicFX'],['murf','Murf AI · voz'],['playht','PlayHT · voz'],['descript-audio','Descript · voz / edición'],['audio-generic','Otro generador de audio']
+    ]}
+  ];
+  // The engine catalog is deliberately extensible: users can name a new or private model manually.
+  engineCatalog.push({
+    group: 'Otros y modelos personalizados',
+    type: 'text',
+    guide: 'Adapta el prompt al modelo indicado sin asumir parámetros propietarios. Usa instrucciones claras, contexto, restricciones y un formato de entrega verificable.',
+    items: [['custom-engine', 'Otro motor o modelo (especificar)']]
+  });
+
+  const engineInfo = {};
+  const engineSelect = $('engine');
+  if (engineSelect) {
+    engineSelect.innerHTML = '';
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = 'Selecciona un motor de IA…';
+    placeholder.disabled = true;
+    placeholder.selected = true;
+    engineSelect.appendChild(placeholder);
+    engineCatalog.forEach((group) => {
+      const optgroup = document.createElement('optgroup');
+      optgroup.label = group.group;
+      group.items.forEach(([value, label]) => {
+        const option = document.createElement('option');
+        option.value = value;
+        option.textContent = label;
+        optgroup.appendChild(option);
+        engineInfo[value] = { name: label, guide: group.guide, type: group.type };
+      });
+      engineSelect.appendChild(optgroup);
+    });
+    engineSelect.value = '';
+  }
+
+  const ratioPresets = [
+    { ratio: '9:16', size: '1080 × 1920 px', label: 'Vertical · Reels / Stories / Shorts' },
+    { ratio: '4:5', size: '1080 × 1350 px', label: 'Vertical feed · Instagram' },
+    { ratio: '3:4', size: '1080 × 1440 px', label: 'Retrato · Feed / infografía' },
+    { ratio: '2:3', size: '1000 × 1500 px', label: 'Pin vertical · Pinterest' },
+    { ratio: '1:1', size: '1080 × 1080 px', label: 'Cuadrado · Feed' },
+    { ratio: '16:9', size: '1920 × 1080 px', label: 'Horizontal · YouTube / video' },
+    { ratio: '1.91:1', size: '1200 × 628 px', label: 'Horizontal · enlace / anuncio' },
+    { ratio: '4:3', size: '1200 × 900 px', label: 'Horizontal clásico' },
+    { ratio: '3:2', size: '1200 × 800 px', label: 'Fotografía horizontal' },
+    { ratio: '5:4', size: '1500 × 1200 px', label: 'Horizontal compacto' },
+    { ratio: '2:1', size: '1600 × 800 px', label: 'Banner panorámico' },
+    { ratio: '3:1', size: '1800 × 600 px', label: 'Cabecera / banner amplio' }
+  ];
+
+  const formatCatalog = {
+    feed: { label: 'Imagen para feed', title: 'Variables para imagen de feed', description: 'Define el punto focal, el mensaje visual y la lectura de la pieza.', mode: 'static', fields: [
+      { id: 'subject', label: 'Sujeto o elemento central', type: 'text', placeholder: 'Ej.: socorrista explicando una maniobra', full: true },
+      { id: 'visualMessage', label: 'Mensaje visual principal', type: 'text', placeholder: '¿Qué debe comprenderse en pocos segundos?', full: true },
+      { id: 'overlayText', label: 'Texto exacto dentro de la imagen', type: 'textarea', placeholder: 'Titular, subtítulo, etiquetas o microcopy. Una línea por elemento.', full: true },
+      { id: 'composition', label: 'Composición', type: 'select', options: [['tercios', 'Regla de tercios'], ['central', 'Sujeto centrado'], ['editorial', 'Editorial con espacio negativo'], ['closeup', 'Primer plano / detalle'], ['flatlay', 'Vista cenital'], ['dynamic', 'Diagonal / dinámica']] },
+      { id: 'environment', label: 'Entorno o fondo', type: 'text', placeholder: 'Ej.: aula luminosa, entorno urbano, fondo neutro' },
+      { id: 'visualHierarchy', label: 'Jerarquía visual', type: 'select', options: [['headline', 'Titular primero, sujeto después'], ['subject', 'Sujeto primero, titular secundario'], ['balanced', 'Equilibrio entre imagen y texto']] }
+    ] },
+    carousel: { label: 'Carrusel', title: 'Variables para carrusel', description: 'Planifica la progresión de diapositivas, la continuidad y el cierre.', mode: 'sequence', fields: [
+      { id: 'slideCount', label: 'Número de diapositivas', type: 'select', options: [['4', '4 diapositivas'], ['5', '5 diapositivas'], ['6', '6 diapositivas'], ['7', '7 diapositivas'], ['8', '8 diapositivas'], ['10', '10 diapositivas'], ['12', '12 diapositivas']] },
+      { id: 'coverHook', label: 'Gancho de portada', type: 'text', placeholder: 'Ej.: 7 errores que debes evitar', full: true },
+      { id: 'slideOutline', label: 'Contenido o secuencia por diapositiva', type: 'textarea', placeholder: '1. Portada\n2. Contexto\n3. Idea clave\n4. Pasos / soluciones\n5. Cierre y CTA', full: true },
+      { id: 'carouselStyle', label: 'Tratamiento visual', type: 'select', options: [['consistent', 'Plantilla consistente'], ['progressive', 'Progresión visual paso a paso'], ['numbered', 'Numeración / bloques editoriales'], ['storytelling', 'Narrativa visual: inicio, desarrollo y cierre'], ['comparison', 'Comparación por diapositiva']] },
+      { id: 'slideDensity', label: 'Densidad de texto', type: 'select', options: [['low', 'Baja: una idea breve por slide'], ['medium', 'Media: titular y explicación corta'], ['high', 'Alta: contenido técnico resumido']] },
+      { id: 'lastSlide', label: 'Cierre o CTA de última diapositiva', type: 'text', placeholder: 'Ej.: Guarda, comparte o solicita información', full: true }
+    ] },
+    infographic: { label: 'Infografía', title: 'Variables para infografía', description: 'Controla el contenido factual, los bloques, la jerarquía y el recorrido de lectura.', mode: 'static', fields: [
+      { id: 'infographicTopic', label: 'Tema o pregunta central', type: 'text', placeholder: 'Ej.: ¿Qué hacer durante un sismo?', full: true },
+      { id: 'infographicSections', label: 'Secciones, pasos o bloques obligatorios', type: 'textarea', placeholder: 'Enumera los bloques, etapas, recomendaciones o categorías.', full: true },
+      { id: 'factsSources', label: 'Datos, cifras y fuentes que deben utilizarse', type: 'textarea', placeholder: 'Incluye datos y referencias. Indica qué debe verificarse.', full: true },
+      { id: 'complexity', label: 'Complejidad', type: 'select', options: [['basic', 'Básica: 3–4 ideas esenciales'], ['medium', 'Media: 5–7 bloques'], ['advanced', 'Avanzada: información técnica por niveles']] },
+      { id: 'readingFlow', label: 'Orden de lectura', type: 'select', options: [['vertical', 'Vertical, de arriba hacia abajo'], ['timeline', 'Cronológico / línea de tiempo'], ['steps', 'Pasos numerados'], ['comparison', 'Comparación por columnas'], ['central', 'Idea central con ramificaciones'], ['grid', 'Cuadrícula por categorías']] },
+      { id: 'chartType', label: 'Recurso de visualización', type: 'select', options: [['none', 'Sin gráficos de datos'], ['bar', 'Barras / comparación'], ['timeline', 'Línea de tiempo'], ['flow', 'Diagrama de flujo'], ['map', 'Mapa / ubicación'], ['icons', 'Iconos y cifras destacadas'], ['table', 'Tabla comparativa']] },
+      { id: 'disclaimer', label: 'Fuente, nota o disclaimer al pie', type: 'text', placeholder: 'Ej.: Material educativo. Consultar protocolo vigente.', full: true }
+    ] },
+    reel: { label: 'Reel / TikTok / Short', title: 'Variables para video vertical corto', description: 'Construye una pieza breve con gancho, escenas, ritmo, continuidad y cierre.', mode: 'video', fields: [
+      { id: 'videoHook', label: 'Gancho de los primeros 1–3 segundos', type: 'text', placeholder: 'Pregunta, dato, sorpresa o acción inicial', full: true },
+      { id: 'videoLength', label: 'Duración objetivo', type: 'select', options: [['10', '10 segundos'], ['15', '15 segundos'], ['20', '20 segundos'], ['30', '30 segundos'], ['45', '45 segundos'], ['60', '60 segundos'], ['90', '90 segundos']] },
+      { id: 'sceneCount', label: 'Número aproximado de escenas', type: 'select', options: [['3', '3 escenas'], ['4', '4 escenas'], ['5', '5 escenas'], ['6', '6 escenas'], ['8', '8 escenas'], ['10', '10 escenas']] },
+      { id: 'videoObjective', label: 'Tipo de pieza', type: 'select', options: [['educational', 'Educativa / tutorial'], ['story', 'Storytelling'], ['promo', 'Promocional'], ['trend', 'Tendencia / entretenimiento'], ['testimonial', 'Testimonio'], ['demonstration', 'Demostración de producto o proceso']] },
+      { id: 'voiceover', label: 'Voz en off o mensaje hablado', type: 'textarea', placeholder: 'Texto exacto o idea principal para narración.', full: true },
+      { id: 'onScreenText', label: 'Textos en pantalla y subtítulos', type: 'textarea', placeholder: 'Titulares, palabras clave, subtítulos o rótulos.', full: true },
+      { id: 'ending', label: 'Cierre / CTA', type: 'text', placeholder: 'Ej.: Síguenos para aprender más' },
+      { id: 'editingPace', label: 'Ritmo de edición', type: 'select', options: [['fast', 'Rápido, cortes ágiles'], ['moderate', 'Moderado, didáctico'], ['cinematic', 'Cinematográfico'], ['calm', 'Pausado / reflexivo']] }
+    ] },
+    story: { label: 'Historia / Story', title: 'Variables para historias', description: 'Define pantallas, secuencia, interacción y acción final.', mode: 'sequence', fields: [
+      { id: 'storyFrames', label: 'Número de pantallas', type: 'select', options: [['1', '1 pantalla'], ['2', '2 pantallas'], ['3', '3 pantallas'], ['4', '4 pantallas'], ['5', '5 pantallas'], ['6', '6 pantallas']] },
+      { id: 'storyPurpose', label: 'Propósito principal', type: 'select', options: [['poll', 'Encuesta / interacción'], ['tip', 'Consejo rápido'], ['promo', 'Promoción / oferta'], ['countdown', 'Cuenta regresiva / evento'], ['traffic', 'Llevar a un enlace'], ['sequence', 'Narrativa breve']] },
+      { id: 'storyHook', label: 'Mensaje inicial', type: 'text', placeholder: 'Gancho que detenga el desplazamiento', full: true },
+      { id: 'interactive', label: 'Sticker o elemento interactivo', type: 'select', options: [['none', 'Sin sticker'], ['poll', 'Encuesta'], ['quiz', 'Cuestionario'], ['question', 'Caja de preguntas'], ['link', 'Enlace'], ['slider', 'Barra de reacción']] },
+      { id: 'storySequence', label: 'Contenido por pantalla', type: 'textarea', placeholder: 'Pantalla 1: gancho\nPantalla 2: contexto\nPantalla 3: propuesta\nPantalla 4: CTA', full: true },
+      { id: 'storyCTA', label: 'Acción final', type: 'text', placeholder: 'Ej.: Responde, desliza, visita el enlace o comparte' }
+    ] },
+    script: { label: 'Guion técnico / storyboard', title: 'Variables para guion técnico', description: 'Especifica escenas, planos, sonido, continuidad y entregables de producción.', mode: 'video', fields: [
+      { id: 'scriptDuration', label: 'Duración total', type: 'select', options: [['15', '15 segundos'], ['30', '30 segundos'], ['60', '1 minuto'], ['90', '90 segundos'], ['120', '2 minutos'], ['180', '3 minutos'], ['custom', 'Duración personalizada: indicar en notas']] },
+      { id: 'scriptScenes', label: 'Número de escenas / tomas', type: 'select', options: [['3', '3 escenas'], ['5', '5 escenas'], ['6', '6 escenas'], ['8', '8 escenas'], ['10', '10 escenas'], ['12', '12 escenas'], ['custom', 'Según desarrollo narrativo']] },
+      { id: 'scriptStructure', label: 'Estructura narrativa', type: 'select', options: [['hook', 'Gancho – desarrollo – CTA'], ['problem', 'Problema – solución – resultado'], ['story', 'Inicio – conflicto – resolución'], ['tutorial', 'Introducción – pasos – resumen'], ['promo', 'Necesidad – beneficio – oferta – CTA']] },
+      { id: 'scriptVoice', label: 'Voz, diálogos o locución', type: 'textarea', placeholder: 'Texto hablado, personajes o indicaciones de voz.', full: true },
+      { id: 'scriptVisuals', label: 'Acciones, planos o recursos obligatorios', type: 'textarea', placeholder: 'Describe planos, acciones, inserts, B-roll o material existente.', full: true },
+      { id: 'scriptTransitions', label: 'Transiciones y ritmo', type: 'text', placeholder: 'Ej.: cortes directos, match cuts, fundidos breves' },
+      { id: 'scriptContinuity', label: 'Reglas de continuidad', type: 'textarea', placeholder: 'Identidad, vestuario, locación, orientación, utilería, iluminación...', full: true }
+    ] },
+    textpost: { label: 'Post de texto / copy', title: 'Variables para publicación de texto', description: 'Define el enfoque editorial, la estructura, la voz y la interacción esperada.', mode: 'text', fields: [
+      { id: 'textHook', label: 'Gancho o primera frase', type: 'text', placeholder: 'Una pregunta, afirmación o idea que atraiga atención', full: true },
+      { id: 'textStructure', label: 'Estructura del texto', type: 'select', options: [['story', 'Storytelling breve'], ['list', 'Lista de consejos / pasos'], ['problem', 'Problema – solución'], ['opinion', 'Opinión fundamentada'], ['announcement', 'Anuncio / actualización'], ['howto', 'Guía práctica']] },
+      { id: 'textKeyPoints', label: 'Puntos clave a desarrollar', type: 'textarea', placeholder: 'Enumera los argumentos o ideas que deben aparecer.', full: true },
+      { id: 'textEvidence', label: 'Dato, experiencia o prueba disponible', type: 'textarea', placeholder: 'Incluye únicamente información comprobable.', full: true },
+      { id: 'textCTA', label: 'Pregunta o CTA para comentarios', type: 'text', placeholder: 'Ej.: ¿Qué agregarías a esta lista?' },
+      { id: 'hashtags', label: 'Hashtags', type: 'select', options: [['none', 'Sin hashtags'], ['few', '2–4 relevantes'], ['moderate', '5–8 relevantes'], ['platform', 'Según práctica de la plataforma']] }
+    ] },
+    ad: { label: 'Anuncio publicitario', title: 'Variables para anuncio', description: 'Alinea oferta, propuesta de valor, prueba, objeciones y acción de conversión.', mode: 'mixed', fields: [
+      { id: 'adOffer', label: 'Producto, servicio u oferta', type: 'text', placeholder: '¿Qué se promociona?', full: true },
+      { id: 'adAudiencePain', label: 'Necesidad o problema del público', type: 'textarea', placeholder: '¿Qué necesidad resuelve? ¿Qué le preocupa a la audiencia?', full: true },
+      { id: 'adBenefit', label: 'Beneficio principal / diferenciador', type: 'text', placeholder: 'Explica por qué es relevante', full: true },
+      { id: 'adProof', label: 'Prueba o respaldo disponible', type: 'text', placeholder: 'Testimonio autorizado, dato verificado, garantía, credencial...' },
+      { id: 'adObjection', label: 'Objeción que debe responder', type: 'text', placeholder: 'Precio, tiempo, confianza, complejidad...' },
+      { id: 'adPlacement', label: 'Ubicación del anuncio', type: 'select', options: [['feed', 'Feed'], ['stories', 'Stories / vertical'], ['reels', 'Reels / video'], ['search', 'Búsqueda / descubrimiento'], ['multi', 'Varias ubicaciones']] },
+      { id: 'adVariation', label: 'Variantes creativas', type: 'select', options: [['1', 'Una propuesta'], ['2', 'Dos variantes A/B'], ['3', 'Tres enfoques creativos']] },
+      { id: 'adCTA', label: 'Acción de conversión', type: 'text', placeholder: 'Ej.: Comprar, reservar, registrarse, solicitar cotización' }
+    ] },
+    thumbnail: { label: 'Miniatura YouTube', title: 'Variables para miniatura', description: 'Optimiza el impacto visual y la lectura en tamaño reducido.', mode: 'static', fields: [
+      { id: 'thumbSubject', label: 'Sujeto protagonista', type: 'text', placeholder: 'Persona, objeto o escena principal', full: true },
+      { id: 'thumbTitle', label: 'Texto exacto de miniatura', type: 'text', placeholder: 'Idealmente breve y legible', full: true },
+      { id: 'thumbEmotion', label: 'Emoción o expresión', type: 'select', options: [['curiosity', 'Curiosidad / sorpresa'], ['confidence', 'Confianza'], ['urgency', 'Urgencia'], ['excitement', 'Entusiasmo'], ['serious', 'Seriedad']] },
+      { id: 'thumbComposition', label: 'Composición', type: 'select', options: [['face', 'Primer plano de rostro'], ['object', 'Objeto protagonista'], ['split', 'Comparación / pantalla dividida'], ['scene', 'Escena amplia'], ['text', 'Tipografía dominante']] },
+      { id: 'thumbSupport', label: 'Elemento de apoyo', type: 'text', placeholder: 'Flecha, objeto, contexto, cifra o evidencia visual' },
+      { id: 'thumbSafe', label: 'Zona segura', type: 'select', options: [['center', 'Mantener elementos importantes al centro'], ['left', 'Sujeto a la izquierda'], ['right', 'Sujeto a la derecha']] }
+    ] },
+    pinterest: { label: 'Pin de Pinterest', title: 'Variables para Pin de Pinterest', description: 'Combina una pieza vertical descubrible, palabras clave y un beneficio útil.', mode: 'static', fields: [
+      { id: 'pinHeadline', label: 'Título del pin', type: 'text', placeholder: 'Título útil, concreto y atractivo', full: true },
+      { id: 'pinKeywords', label: 'Palabras clave de búsqueda', type: 'textarea', placeholder: 'Temas, frases y búsquedas relevantes.', full: true },
+      { id: 'pinBenefit', label: 'Beneficio para quien lo guarda', type: 'text', placeholder: '¿Qué aprenderá, resolverá o conseguirá?', full: true },
+      { id: 'pinStyle', label: 'Estilo del pin', type: 'select', options: [['guide', 'Guía / tutorial'], ['list', 'Lista de ideas'], ['editorial', 'Editorial / revista'], ['product', 'Producto / oferta'], ['quote', 'Frase destacada'], ['beforeafter', 'Antes y después']] },
+      { id: 'pinDestination', label: 'Destino o CTA', type: 'text', placeholder: 'Ej.: visita el sitio, descarga la guía o guarda este pin', full: true }
+    ] },
+    cover: { label: 'Portada / banner / cabecera', title: 'Variables para portada o banner', description: 'Define plataforma, dimensiones, área segura y datos de marca.', mode: 'static', fields: [
+      { id: 'coverPlatform', label: 'Ubicación de la portada', type: 'select', options: [['facebook', 'Portada de Facebook'], ['youtube', 'Banner de canal YouTube'], ['linkedin', 'Portada de LinkedIn'], ['x', 'Cabecera de X'], ['event', 'Cabecera de evento'], ['generic', 'Banner genérico']] },
+      { id: 'coverTitle', label: 'Titular o mensaje principal', type: 'text', placeholder: 'Texto central de la portada', full: true },
+      { id: 'coverSubline', label: 'Texto secundario', type: 'text', placeholder: 'Lema, actividad o propuesta de valor', full: true },
+      { id: 'coverBrand', label: 'Marca / logotipo / recursos', type: 'text', placeholder: 'Elementos de identidad que deben respetarse' },
+      { id: 'coverSafeArea', label: 'Regla de área segura', type: 'select', options: [['center', 'Mantener texto y logotipo en zona central'], ['mobile', 'Priorizar recorte móvil'], ['all', 'Considerar recortes de escritorio, TV y móvil']] }
+    ] },
+    poster: { label: 'Afiche / flyer / evento', title: 'Variables para afiche o flyer', description: 'Organiza la información práctica y la jerarquía del anuncio.', mode: 'static', fields: [
+      { id: 'posterEvent', label: 'Nombre del evento o actividad', type: 'text', placeholder: 'Título oficial', full: true },
+      { id: 'posterDate', label: 'Fecha y horario', type: 'text', placeholder: 'Fecha, hora y zona horaria' },
+      { id: 'posterVenue', label: 'Lugar / modalidad', type: 'text', placeholder: 'Dirección, ciudad o modalidad virtual' },
+      { id: 'posterDetails', label: 'Datos esenciales', type: 'textarea', placeholder: 'Organizador, ponentes, requisitos, precio, cupos o contacto.', full: true },
+      { id: 'posterCTA', label: 'Llamada a la acción', type: 'text', placeholder: 'Ej.: Inscríbete, reserva tu cupo, solicita información' },
+      { id: 'posterStyle', label: 'Estilo de afiche', type: 'select', options: [['corporate', 'Corporativo'], ['editorial', 'Editorial'], ['event', 'Evento / espectáculo'], ['minimal', 'Minimalista'], ['community', 'Comunitario / educativo']] }
+    ] },
+    document: { label: 'Documento / carrusel PDF', title: 'Variables para documento social', description: 'Estructura un documento multipágina con progresión editorial y legibilidad.', mode: 'sequence', fields: [
+      { id: 'docPages', label: 'Número de páginas', type: 'select', options: [['4', '4 páginas'], ['5', '5 páginas'], ['6', '6 páginas'], ['8', '8 páginas'], ['10', '10 páginas'], ['12', '12 páginas'], ['custom', 'Definir en las notas']] },
+      { id: 'docTitle', label: 'Título del documento', type: 'text', placeholder: 'Título principal', full: true },
+      { id: 'docAudience', label: 'Nivel de conocimiento', type: 'select', options: [['intro', 'Introductorio'], ['intermediate', 'Intermedio'], ['expert', 'Especializado / técnico']] },
+      { id: 'docOutline', label: 'Índice o estructura por página', type: 'textarea', placeholder: 'Página 1: portada\nPágina 2: contexto\nPágina 3–5: desarrollo\nÚltima: conclusiones y CTA', full: true },
+      { id: 'docReferences', label: 'Referencias / bibliografía', type: 'textarea', placeholder: 'Fuentes, enlaces, autores, estándares o normas.', full: true },
+      { id: 'docDesign', label: 'Estilo editorial', type: 'select', options: [['report', 'Informe corporativo'], ['magazine', 'Revista / editorial'], ['guide', 'Guía práctica'], ['presentation', 'Presentación visual']] }
+    ] },
+    quote: { label: 'Frase / cita gráfica', title: 'Variables para pieza de cita', description: 'Controla texto literal, atribución, fuente y tratamiento tipográfico.', mode: 'static', fields: [
+      { id: 'quoteText', label: 'Frase exacta', type: 'textarea', placeholder: 'Escribe la frase que debe aparecer literalmente.', full: true },
+      { id: 'quoteAuthor', label: 'Autor o atribución', type: 'text', placeholder: 'Nombre y cargo, si corresponde' },
+      { id: 'quoteSource', label: 'Fuente verificable', type: 'text', placeholder: 'Libro, entrevista, URL o documento' },
+      { id: 'quoteStyle', label: 'Estilo tipográfico', type: 'select', options: [['bold', 'Tipografía contundente'], ['editorial', 'Editorial / elegante'], ['handwritten', 'Manuscrita / expresiva'], ['minimal', 'Minimalista'], ['graphic', 'Tipografía como elemento gráfico']] },
+      { id: 'quoteBackground', label: 'Fondo o contexto visual', type: 'text', placeholder: 'Color, textura, fotografía o ilustración' }
+    ] },
+    testimonial: { label: 'Testimonio / caso de éxito', title: 'Variables para testimonio', description: 'Presenta una experiencia auténtica sin inventar declaraciones ni resultados.', mode: 'mixed', fields: [
+      { id: 'testQuote', label: 'Testimonio autorizado', type: 'textarea', placeholder: 'Texto literal aprobado por la persona o empresa.', full: true },
+      { id: 'testPerson', label: 'Nombre, cargo u organización', type: 'text', placeholder: 'Solo datos autorizados' },
+      { id: 'testContext', label: 'Contexto o situación', type: 'textarea', placeholder: 'Describe brevemente el contexto verificable.', full: true },
+      { id: 'testOutcome', label: 'Resultado demostrable', type: 'text', placeholder: 'No inventar porcentajes ni indicadores' },
+      { id: 'testVisual', label: 'Recurso visual', type: 'select', options: [['portrait', 'Retrato autorizado'], ['quote', 'Cita tipográfica'], ['case', 'Resumen de caso'], ['logo', 'Marca / organización']] },
+      { id: 'testConsent', label: 'Uso de nombre e imagen', type: 'select', options: [['approved', 'Autorizado'], ['anonymous', 'Anonimizar'], ['pending', 'Pendiente de autorización']] }
+    ] },
+    ugc: { label: 'UGC / video de creador', title: 'Variables para contenido UGC', description: 'Diseña una pieza de creador con naturalidad, transparencia y estructura clara.', mode: 'video', fields: [
+      { id: 'ugcPersona', label: 'Perfil o rol del creador', type: 'text', placeholder: 'Ej.: cliente, instructor, usuario o experto', full: true },
+      { id: 'ugcHook', label: 'Gancho inicial', type: 'text', placeholder: 'Primera frase o acción', full: true },
+      { id: 'ugcProblem', label: 'Necesidad o situación a mostrar', type: 'textarea', placeholder: 'Situación cotidiana y relevante.', full: true },
+      { id: 'ugcDemo', label: 'Demostración / experiencia', type: 'textarea', placeholder: 'Qué hace, muestra o explica el creador.', full: true },
+      { id: 'ugcProof', label: 'Evidencia real disponible', type: 'text', placeholder: 'Experiencia, resultado verificable o producto real' },
+      { id: 'ugcDisclosure', label: 'Divulgación publicitaria', type: 'select', options: [['sponsored', 'Contenido patrocinado'], ['gifted', 'Producto / servicio recibido'], ['organic', 'Experiencia orgánica'], ['none', 'No aplica']] },
+      { id: 'ugcCTA', label: 'Cierre / CTA', type: 'text', placeholder: 'Acción solicitada al espectador' }
+    ] },
+    live: { label: 'Promoción de live / transmisión', title: 'Variables para live', description: 'Comunica los datos del directo y prepara piezas promocionales previas y de recordatorio.', mode: 'sequence', fields: [
+      { id: 'liveTitle', label: 'Título del live', type: 'text', placeholder: 'Tema o título oficial', full: true },
+      { id: 'liveDate', label: 'Fecha, hora y zona horaria', type: 'text', placeholder: 'Ej.: 15 de marzo · 7:00 p. m. (UTC−5)' },
+      { id: 'liveHosts', label: 'Presentadores / invitados', type: 'text', placeholder: 'Nombres y cargos autorizados' },
+      { id: 'liveTopics', label: 'Temas o agenda', type: 'textarea', placeholder: 'Lista de temas y orden del directo.', full: true },
+      { id: 'livePlatform', label: 'Plataforma de transmisión', type: 'select', options: [['instagram', 'Instagram Live'], ['youtube', 'YouTube Live'], ['tiktok', 'TikTok LIVE'], ['facebook', 'Facebook Live'], ['linkedin', 'LinkedIn Live'], ['other', 'Otra / multicanal']] },
+      { id: 'liveCTA', label: 'Acción esperada', type: 'text', placeholder: 'Ej.: Activa recordatorio, envía preguntas o comparte' }
+    ] },
+    longvideo: { label: 'Video largo / YouTube', title: 'Variables para video largo', description: 'Organiza retención, capítulos, narrativa, recursos y llamadas a la acción.', mode: 'video', fields: [
+      { id: 'longTitle', label: 'Título de trabajo', type: 'text', placeholder: 'Título o tema principal', full: true },
+      { id: 'longDuration', label: 'Duración aproximada', type: 'select', options: [['3-5', '3–5 minutos'], ['5-8', '5–8 minutos'], ['8-12', '8–12 minutos'], ['12-20', '12–20 minutos'], ['20-30', '20–30 minutos'], ['30+', 'Más de 30 minutos']] },
+      { id: 'longHook', label: 'Promesa / gancho de apertura', type: 'textarea', placeholder: 'Qué aprenderá o por qué conviene ver el video.', full: true },
+      { id: 'longChapters', label: 'Capítulos o estructura', type: 'textarea', placeholder: 'Introducción, bloques, demostración, resumen, CTA.', full: true },
+      { id: 'longBroll', label: 'B-roll / elementos visuales', type: 'textarea', placeholder: 'Capturas, demostraciones, gráficos, locaciones...', full: true },
+      { id: 'longCTA', label: 'CTA y pantalla final', type: 'text', placeholder: 'Suscribirse, comentar, visitar enlace, siguiente video' }
+    ] },
+    product: { label: 'Presentación de producto / servicio', title: 'Variables para producto o servicio', description: 'Destaca el producto, sus beneficios demostrables y la forma de mostrarlo.', mode: 'mixed', fields: [
+      { id: 'productName', label: 'Producto o servicio', type: 'text', placeholder: 'Nombre y categoría', full: true },
+      { id: 'productFeatures', label: 'Características verificables', type: 'textarea', placeholder: 'Funciones, materiales, componentes o prestaciones.', full: true },
+      { id: 'productBenefits', label: 'Beneficios principales', type: 'textarea', placeholder: 'Beneficios concretos para el público.', full: true },
+      { id: 'productAudience', label: 'Usuario o contexto de uso', type: 'text', placeholder: '¿Quién lo utiliza y cuándo?' },
+      { id: 'productVisuals', label: 'Vistas o tomas necesarias', type: 'select', options: [['hero', 'Plano hero / presentación'], ['details', 'Detalles / close-ups'], ['usage', 'Demostración en uso'], ['comparison', 'Comparación'], ['unboxing', 'Unboxing / experiencia']] },
+      { id: 'productClaims', label: 'Afirmaciones que deben evitarse', type: 'text', placeholder: 'Beneficios no comprobados, promesas absolutas...' },
+      { id: 'productCTA', label: 'CTA', type: 'text', placeholder: 'Consultar, solicitar, comprar, reservar...' }
+    ] },
+    podcastClip: { label: 'Clip de podcast / entrevista', title: 'Variables para clip de podcast', description: 'Convierte un segmento de conversación en un corte breve, autónomo y subtitulado.', mode: 'video', fields: [
+      { id: 'podcastTheme', label: 'Tema del episodio', type: 'text', placeholder: 'Tema central', full: true },
+      { id: 'podcastSpeaker', label: 'Participantes y roles', type: 'text', placeholder: 'Presentador, invitado, especialista...' },
+      { id: 'podcastMoment', label: 'Momento o idea que se recorta', type: 'textarea', placeholder: 'Cita, debate, insight o segmento del episodio.', full: true },
+      { id: 'podcastDuration', label: 'Duración del clip', type: 'select', options: [['15', '15 segundos'], ['30', '30 segundos'], ['45', '45 segundos'], ['60', '60 segundos'], ['90', '90 segundos']] },
+      { id: 'podcastCaptions', label: 'Estilo de subtítulos', type: 'select', options: [['clean', 'Limpios / discretos'], ['dynamic', 'Dinámicos con palabras destacadas'], ['karaoke', 'Resaltado sincronizado'], ['editorial', 'Editorial / minimalista']] },
+      { id: 'podcastCTA', label: 'CTA', type: 'text', placeholder: 'Ver episodio completo, seguir, comentar...' }
+    ] },
+    audio: { label: 'Audio / música / jingle social', title: 'Variables para audio social', description: 'Define la intención sonora, duración, instrumentación y uso final.', mode: 'audio', fields: [
+      { id: 'audioPurpose', label: 'Tipo de audio', type: 'select', options: [['jingle', 'Jingle de marca'], ['commercial', 'Música para comercial'], ['reel', 'Fondo musical para Reel'], ['podcast', 'Intro / outro de podcast'], ['ambient', 'Ambiente / diseño sonoro'], ['voiceover', 'Locución / voz en off']] },
+      { id: 'audioDuration', label: 'Duración objetivo', type: 'select', options: [['5', '5 segundos'], ['10', '10 segundos'], ['15', '15 segundos'], ['30', '30 segundos'], ['60', '60 segundos'], ['custom', 'Personalizada (indicar en notas)']] },
+      { id: 'audioMood', label: 'Estado de ánimo / intención', type: 'text', placeholder: 'Ej.: optimista, inspirador, moderno, confiable' },
+      { id: 'audioGenre', label: 'Género / referencias sonoras', type: 'text', placeholder: 'Ej.: electrónica corporativa, acústico, percusión orgánica' },
+      { id: 'audioInstruments', label: 'Instrumentos o elementos sonoros', type: 'text', placeholder: 'Instrumentos, textura, ambiente, efectos' },
+      { id: 'audioVoice', label: 'Voz / idioma / texto hablado', type: 'textarea', placeholder: 'Timbre general, idioma, locución o texto. No imitar voces identificables.', full: true },
+      { id: 'audioStructure', label: 'Estructura', type: 'textarea', placeholder: 'Entrada, desarrollo, golpe de marca, cierre...', full: true }
+    ] }
+  };
+
+  const formatOptions = [
+    ['cover', 'Portada / banner / cabecera'], ['poster', 'Afiche / flyer / evento'], ['document', 'Documento / carrusel PDF'],
+    ['quote', 'Frase / cita gráfica'], ['testimonial', 'Testimonio / caso de éxito'], ['ugc', 'UGC / video de creador'],
+    ['live', 'Promoción de live / transmisión'], ['longvideo', 'Video largo / YouTube'], ['product', 'Presentación de producto / servicio'],
+    ['podcastClip', 'Clip de podcast / entrevista'], ['audio', 'Audio / música / jingle social']
+  ];
+  const formatSelect = $('format');
+  if (formatSelect) {
+    formatOptions.forEach(([key, label]) => {
+      const option = document.createElement('option');
+      option.value = label.toLowerCase();
+      option.textContent = label;
+      option.dataset.contentKey = key;
+      formatSelect.appendChild(option);
+    });
+    [...formatSelect.options].forEach((option) => {
+      if (option.value && !option.dataset.contentKey) {
+        const keyByValue = {
+          'imagen para publicación del feed': 'feed', 'carrusel de varias diapositivas': 'carousel', 'infografía informativa': 'infographic',
+          'video vertical corto para Reel o TikTok': 'reel', 'historia vertical para redes sociales': 'story',
+          'guion para video corto, con voz en off y escenas': 'script', 'publicación de texto para redes sociales': 'textpost',
+          'anuncio publicitario para redes sociales': 'ad', 'miniatura para video de YouTube': 'thumbnail', 'conjunto de imágenes para un pin de Pinterest': 'pinterest'
+        };
+        option.dataset.contentKey = keyByValue[option.value] || '';
+      }
+    });
+  }
+
+  const contentCategoryByKey = Object.fromEntries(Object.entries(formatCatalog).map(([key, meta]) => [key, meta.mode]));
+  const formatPlatformHints = {
+    Instagram: { feed: '4:5 · 1080 × 1350 px o 1:1 · 1080 × 1080 px. Carruseles: mantener el mismo tamaño en todas las piezas.', infographic: '3:4 · 1080 × 1440 px o 4:5 · 1080 × 1350 px.', reel: '9:16 · 1080 × 1920 px. Mantén textos y elementos clave dentro de zonas seguras.', story: '9:16 · 1080 × 1920 px.' },
+    TikTok: { reel: '9:16 · 1080 × 1920 px como formato vertical de partida. Considera las zonas cubiertas por la interfaz.', story: '9:16 · 1080 × 1920 px.', product: '9:16 · 1080 × 1920 px para demostraciones verticales.' },
+    Facebook: { feed: '1:1 · 1080 × 1080 px o 4:5 · 1080 × 1350 px para feed; 9:16 para Stories/Reels.', story: '9:16 · 1080 × 1920 px.', poster: '4:5 o 1:1 para feed; 9:16 si es una historia.' },
+    LinkedIn: { feed: '1:1 · 1080 × 1080 px o 4:5 · 1080 × 1350 px como punto de partida.', document: 'Documento vertical multipágina; 4:5 o 3:4 facilitan lectura móvil.', infographic: '4:5 o 3:4, con tipografía legible y bloques claros.' },
+    YouTube: { thumbnail: '16:9 · 1280 × 720 px como punto de partida para miniatura de video estándar.', longvideo: '16:9 · 1920 × 1080 px para video horizontal.', reel: '9:16 · 1080 × 1920 px para Shorts.' },
+    Pinterest: { pinterest: '2:3 · 1000 × 1500 px es el tamaño recomendado para imagen Pin; 9:16 · 1080 × 1920 px para video.', feed: '2:3 · 1000 × 1500 px; Pinterest también permite 3:4, 4:5 y 1:1.' },
+    X: { feed: '1:1 · 1080 × 1080 px o 16:9 · 1200 × 675 px como formatos habituales.', cover: 'Usa 3:1 o un banner horizontal y verifica el recorte de cabecera en móvil.' },
+    'multi-plataforma, adaptable a varias redes sociales': { reel: '9:16 · 1080 × 1920 px para vertical. Prepara variantes si también necesitas feed horizontal o cuadrado.', feed: '4:5 · 1080 × 1350 px o 1:1 · 1080 × 1080 px; genera versiones por plataforma cuando los recortes cambien.' }
+  };
+
+  const projectFieldIds = [
+    'topic', 'goal', 'campaignGoal', 'platform', 'format', 'engine', 'customEngine', 'contentLanguage', 'copyLength', 'style', 'tone', 'audience', 'audienceCustom', 'detail', 'palette', 'brand', 'mustInclude', 'avoid', 'spellText', 'noLogo', 'mobileFirst', 'accessibility', 'original', 'negativePrompt', 'duration', 'camera', 'sourcePlacement', 'sourceDetails', 'cta', 'notes', 'customWidth', 'customHeight'
+  ];
+
+  function getContentKey() {
+    const selected = $('format')?.selectedOptions?.[0];
+    return selected?.dataset?.contentKey || '';
+  }
+  function engine() { return $('engine')?.value || ''; }
+  function val(id) { const element = $(id); return element ? String(element.value ?? '').trim() : ''; }
+  function checked(id) { return Boolean($(id)?.checked); }
+  function audienceForPrompt() { return val('audience') === '__other__' ? val('audienceCustom') : val('audience'); }
+  function ratio() { return aspectRatio; }
+  function selectedEngineInfo() {
+    if (engine() === 'custom-engine') {
+      return { name: val('customEngine') || 'Motor personalizado', type: 'text', guide: 'Motor personalizado: adapta el prompt a las capacidades indicadas por el usuario. No presupongas parámetros ni funciones que no hayan sido especificadas.' };
+    }
+    return engineInfo[engine()] || { name: 'Motor no especificado', type: 'text', guide: 'Selecciona un motor para mostrar recomendaciones específicas. El prompt se mantendrá estructurado y portable.' };
+  }
+
+  function setStatus(message, error = false) {
+    const status = $('status');
+    if (!status) return;
+    status.classList.toggle('error', error);
+    status.innerHTML = `<i class="status-dot"></i><span>${escapeHtml(message)}</span>`;
+  }
+  function setProjectStatus(message, error = false) {
+    const status = $('projectStatus');
+    if (!status) return;
+    status.textContent = message;
+    status.style.color = error ? (document.documentElement.dataset.theme === 'light' ? '#b42318' : '#ff8888') : '';
+  }
+
+  function renderRatioPresets() {
+    const container = $('ratioChips');
+    if (!container) return;
+    container.innerHTML = ratioPresets.map((preset) => `<button type="button" class="chip" data-ratio="${preset.ratio}" data-size="${preset.size}" title="${escapeHtml(preset.label)}"><strong>${preset.ratio}</strong><span>${escapeHtml(preset.label)}</span><small>${escapeHtml(preset.size)}</small></button>`).join('');
+    container.addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-ratio]');
+      if (!button) return;
+      aspectRatio = button.dataset.ratio;
+      aspectDimensions = button.dataset.size || '';
+      $('customWidth').value = '';
+      $('customHeight').value = '';
+      syncRatioChips();
+      updateFormatHint();
+      syncCurrentProject();
+    });
+  }
+  function syncRatioChips() {
+    document.querySelectorAll('#ratioChips [data-ratio]').forEach((button) => {
+      button.classList.toggle('active', button.dataset.ratio === aspectRatio && (!aspectDimensions || button.dataset.size === aspectDimensions));
+    });
+  }
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+  function applyCustomRatio() {
+    const width = Number(val('customWidth'));
+    const height = Number(val('customHeight'));
+    if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1 || width > 20000 || height > 20000) {
+      setStatus('Introduce un ancho y alto válidos entre 1 y 20 000 px.', true);
+      return;
+    }
+    const divisor = gcd(width, height);
+    aspectRatio = `${width / divisor}:${height / divisor}`;
+    aspectDimensions = `${width} × ${height} px (personalizado)`;
+    syncRatioChips();
+    updateFormatHint();
+    syncCurrentProject();
+    setStatus(`Tamaño personalizado aplicado: ${aspectRatio} · ${aspectDimensions}`);
+  }
+
+  function updateFormatHint() {
+    const key = getContentKey();
+    const platform = val('platform');
+    const formatHint = $('formatHint');
+    const sizeHint = $('formatSizeHint');
+    const meta = formatCatalog[key];
+    if (formatHint) formatHint.textContent = meta ? `${meta.description} Se mostrarán únicamente las variables correspondientes a ${meta.label.toLowerCase()}.` : 'Selecciona un formato para cargar variables específicas y sugerencias de tamaño.';
+    if (sizeHint) {
+      const custom = aspectRatio ? `Tamaño seleccionado: ${aspectRatio}${aspectDimensions ? ` · ${aspectDimensions}` : ''}.` : '';
+      const suggestion = formatPlatformHints[platform]?.[key] || '';
+      const fallback = key && meta ? `Formato: ${meta.label}. Selecciona una proporción o define dimensiones personalizadas.` : 'Elige una red y un formato para mostrar una sugerencia de tamaño.';
+      sizeHint.textContent = [suggestion || fallback, custom, 'Los tamaños son presets de trabajo; verifica las especificaciones y zonas seguras de cada ubicación antes de publicar.'].filter(Boolean).join(' ');
+    }
+  }
+  function updateDetailAvailability() {
+    $('detail').disabled = !val('topic') && !val('format');
+  }
+  function updateAudienceVisibility() {
+    const show = val('audience') === '__other__';
+    $('audienceCustomField')?.classList.toggle('hidden', !show);
+    if (!show && $('audienceCustom')) $('audienceCustom').value = '';
+  }
+  function updateSourceVisibility() {
+    const show = Boolean(val('sourcePlacement'));
+    $('sourceDetailsField')?.classList.toggle('hidden', !show);
+    if (!show && $('sourceDetails')) $('sourceDetails').value = '';
+  }
+  function updateCustomEngineVisibility() {
+    const show = engine() === 'custom-engine';
+    $('customEngineField')?.classList.toggle('hidden', !show);
+    if (!show && $('customEngine')) $('customEngine').value = '';
+  }
+  function updateFormatVisibility() {
+    const key = getContentKey();
+    const meta = formatCatalog[key];
+    const usesVideoProduction = Boolean(meta && ['video', 'audio'].includes(meta.mode));
+    ['duration', 'camera'].forEach((id) => {
+      const field = $(id)?.closest('.field');
+      if (field) field.classList.toggle('hidden', !usesVideoProduction);
+    });
+    const group = meta;
+    $('editContentVars').textContent = group ? `⚙ Configurar variables: ${group.label}` : '⚙ Configurar variables de este formato';
+    $('formatHint').dataset.mode = meta?.mode || '';
+    updateFormatHint();
+    updateDetailAvailability();
+  }
+
+  function renderVariableField(field, value = '') {
+    const id = `cv-${field.id}`;
+    const label = `<label for="${id}">${escapeHtml(field.label)}</label>`;
+    let control = '';
+    if (field.type === 'select') {
+      const options = (field.options || []).map(([optionValue, optionLabel]) => `<option value="${escapeHtml(optionValue)}" ${String(value) === String(optionValue) ? 'selected' : ''}>${escapeHtml(optionLabel)}</option>`).join('');
+      control = `<select id="${id}"><option value="">Seleccionar (opcional)</option>${options}</select>`;
+    } else if (field.type === 'textarea') {
+      control = `<textarea id="${id}" placeholder="${escapeHtml(field.placeholder || '')}" rows="3">${escapeHtml(value || '')}</textarea>`;
+    } else {
+      control = `<input id="${id}" type="text" value="${escapeHtml(value || '')}" placeholder="${escapeHtml(field.placeholder || '')}">`;
+    }
+    return `<div class="cv-field ${field.full ? 'full' : ''}">${label}${control}${field.help ? `<small>${escapeHtml(field.help)}</small>` : ''}</div>`;
+  }
+  function openContentVariablesModal() {
+    const key = getContentKey();
+    if (!key || !formatCatalog[key]) {
+      setStatus('Selecciona primero un tipo de contenido.', true);
+      return;
+    }
+    const group = formatCatalog[key];
+    const data = contentVariables[key] || {};
+    $('cvKicker').textContent = `VARIABLES GUIADAS · ${group.label.toUpperCase()}`;
+    $('cvTitle').textContent = group.title;
+    $('cvDescription').textContent = group.description;
+    $('cvFields').innerHTML = group.fields.map((field) => renderVariableField(field, data[field.id] || '')).join('');
+    $('contentVarsModal').dataset.contentKey = key;
+    $('contentVarsModal').classList.remove('hidden');
+    document.body.classList.add('modal-open');
+    const first = $('cvFields').querySelector('input, select, textarea');
+    if (first) first.focus({ preventScroll: true });
+  }
+  function closeContentVariablesModal(commit = false) {
+    const modal = $('contentVarsModal');
+    if (!modal || modal.classList.contains('hidden')) return;
+    if (commit) {
+      const key = modal.dataset.contentKey || getContentKey();
+      const group = formatCatalog[key];
+      if (group) {
+        const data = {};
+        group.fields.forEach((field) => {
+          const element = $(`cv-${field.id}`);
+          data[field.id] = element ? element.value.trim() : '';
+        });
+        contentVariables[key] = data;
+      }
+      updateAppliedChips();
+      syncCurrentProject();
+      setStatus(`Variables aplicadas para ${group?.label || 'el formato seleccionado'}.`);
+    }
+    modal.classList.add('hidden');
+    document.body.classList.remove('modal-open');
+    $('editContentVars')?.focus({ preventScroll: true });
+  }
+  function normalizeContentVariables(raw) {
+    const normalized = {};
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return normalized;
+    Object.entries(raw).forEach(([storedKey, rawValues]) => {
+      if (!rawValues || typeof rawValues !== 'object' || Array.isArray(rawValues)) return;
+      const storedIds = Object.keys(rawValues).filter((id) => rawValues[id] !== null && rawValues[id] !== undefined && String(rawValues[id]).trim() !== '');
+      let destination = formatCatalog[storedKey] ? storedKey : '';
+      let bestScore = destination ? storedIds.filter((id) => formatCatalog[destination].fields.some((field) => field.id === id)).length : 0;
+      Object.entries(formatCatalog).forEach(([candidateKey, group]) => {
+        const validIds = new Set(group.fields.map((field) => field.id));
+        const score = storedIds.filter((id) => validIds.has(id)).length;
+        if (score > bestScore) { bestScore = score; destination = candidateKey; }
+      });
+      if (destination && formatCatalog[destination]) {
+        const allowed = new Set(formatCatalog[destination].fields.map((field) => field.id));
+        const filtered = {};
+        Object.entries(rawValues).forEach(([id, value]) => { if (allowed.has(id)) filtered[id] = value; });
+        if (Object.keys(filtered).length) normalized[destination] = { ...(normalized[destination] || {}), ...filtered };
+      }
+    });
+    return normalized;
+  }
+  function contentVariablePromptBlock() {
+    const key = getContentKey();
+    const group = formatCatalog[key];
+    if (!group) return '';
+    const values = contentVariables[key] || {};
+    const lines = group.fields.map((field) => {
+      let value = String(values[field.id] || '').trim();
+      if (value && field.type === 'select') {
+        const match = (field.options || []).find(([optionValue]) => String(optionValue) === value);
+        if (match) value = match[1];
+      }
+      return value ? `${field.label}: ${value}` : '';
+    }).filter(Boolean);
+    return lines.length ? `VARIABLES ESPECÍFICAS DEL FORMATO · ${group.label.toUpperCase()}\n${lines.join('\n')}` : '';
+  }
+
+  function updateAppliedChips() {
+    const engineName = selectedEngineInfo().name;
+    const values = [
+      ['Formato', formatCatalog[getContentKey()]?.label || ''], ['Red', val('platform')], ['Motor', engine() ? engineName : ''],
+      ['Objetivo', val('goal')], ['Campaña', val('campaignGoal')], ['Audiencia', audienceForPrompt()],
+      ['Idioma', val('contentLanguage')], ['Proporción', aspectRatio], ['Fuentes', val('sourcePlacement') ? 'Activadas' : '']
+    ].filter(([, value]) => String(value || '').trim());
+    $('appliedChips').innerHTML = values.length ? values.map(([label, value]) => `<span class="chip active" title="${escapeHtml(value)}">${escapeHtml(label)}</span>`).join('') : '<span class="chip">Sin variables seleccionadas</span>';
+  }
+
+  function buildPrompt() {
+    const topic = val('topic');
+    if (!topic) { $('topic').focus(); setStatus('Escribe una idea o brief para comenzar.', true); return; }
+    const key = getContentKey();
+    const format = formatCatalog[key];
+    if (!format) { $('format').focus(); setStatus('Selecciona el tipo de contenido para ajustar sus variables y entregables.', true); return; }
+
+    const selectedEngine = selectedEngineInfo();
+    const selectedEngineType = selectedEngine.type;
+    const isMidjourney = engine() === 'midjourney';
+    const selectedAudience = audienceForPrompt();
+    const detailValue = Number($('detail').value || 3);
+    const detailLabels = ['esencial, sin elementos accesorios', 'conciso pero concreto', 'equilibrado, con detalles principales', 'alto, con instrucciones específicas', 'muy detallado, con control de calidad exhaustivo'];
+
+    const targetParts = [];
+    if (val('platform')) targetParts.push(`Plataforma principal: ${val('platform')}.`);
+    if (val('goal')) targetParts.push(`Objetivo del contenido: ${val('goal')}.`);
+    if (val('campaignGoal')) targetParts.push(`Objetivo de campaña: ${val('campaignGoal')}.`);
+    if (selectedAudience) targetParts.push(`Audiencia principal: ${selectedAudience}.`);
+    if (val('tone')) targetParts.push(`Tono de comunicación: ${val('tone')}.`);
+    if (val('contentLanguage')) targetParts.push(`Idioma del contenido final: ${val('contentLanguage')}.`);
+    if (val('copyLength')) targetParts.push(`Extensión del copy: ${val('copyLength')}.`);
+
+    const visualParts = [];
+    if (val('style')) visualParts.push(`Estilo visual o narrativo: ${val('style')}.`);
+    if (aspectRatio) visualParts.push(`Relación de aspecto: ${aspectRatio}${aspectDimensions ? ` (${aspectDimensions})` : ''}.`);
+    if (val('palette')) visualParts.push(`Paleta de color: ${val('palette')}.`);
+    if (val('brand')) visualParts.push(`Identidad de marca: ${val('brand')}.`);
+    if ($('detail') && !$('detail').disabled) visualParts.push(`Nivel de detalle requerido: ${detailLabels[detailValue - 1]}.`);
+
+    const sourcePlacement = val('sourcePlacement');
+    const sourceLabels = { image: 'dentro de la imagen/pieza gráfica', copy: 'en el copy o descripción', both: 'tanto en la pieza gráfica como en el copy' };
+    const sourceBlock = sourcePlacement ? `FUENTES Y VERIFICACIÓN\nIncluye fuentes verificables ${sourceLabels[sourcePlacement]}. ${val('sourceDetails') ? `Prioriza estas referencias: ${val('sourceDetails')}.` : 'Usa referencias institucionales, bibliográficas o documentales confiables; solicita fuentes cuando no puedas verificarlas.'} No inventes autores, instituciones, enlaces, fechas, cifras ni citas. Si el formato es visual, deja el detalle bibliográfico completo en el copy o en una nota legible y breve dentro de la pieza.` : '';
+
+    const sharedBlocks = [
+      `BRIEF / IDEA CENTRAL\n${topic}`,
+      targetParts.length ? `OBJETIVO, PLATAFORMA Y AUDIENCIA\n${targetParts.join('\n')}` : '',
+      `TIPO DE CONTENIDO\n${format.label}. Respeta este formato como entregable principal; no lo conviertas en otro tipo de pieza por las capacidades del motor seleccionado.`,
+      visualParts.length ? `DIRECCIÓN CREATIVA Y VISUAL\n${visualParts.join('\n')}` : '',
+      contentVariablePromptBlock(),
+      val('duration') ? `Duración general: ${val('duration')}.` : '',
+      val('camera') ? `Cámara / movimiento: ${val('camera')}.` : '',
+      val('mustInclude') ? `ELEMENTOS OBLIGATORIOS\n${val('mustInclude')}.` : '',
+      val('cta') ? `CTA / ACCIÓN FINAL\n${val('cta')}.` : '',
+      sourceBlock,
+      val('notes') ? `INSTRUCCIONES ADICIONALES\n${val('notes')}.` : '',
+      checked('mobileFirst') ? 'Prioriza la visualización móvil: jerarquía clara, textos concisos y elementos esenciales dentro de zonas seguras.' : '',
+      checked('accessibility') ? 'Asegura contraste suficiente, tipografía legible, lenguaje inclusivo y una jerarquía accesible.' : '',
+      checked('spellText') ? 'Respeta literalmente los textos facilitados, revisa ortografía y evita texto de relleno. Si el motor no reproduce texto con fiabilidad, entrega el texto separado para composición posterior.' : '',
+      checked('noLogo') ? 'No inventes logotipos, sellos oficiales ni marcas registradas. Utiliza únicamente archivos autorizados o reserva un espacio limpio.' : '',
+      checked('original') ? 'Propón una solución original; evita copiar diseños existentes o imitar de forma directa a artistas o marcas.' : '',
+      val('avoid') ? `EVITAR / EXCLUSIONES\n${val('avoid')}.` : ''
+    ].filter(Boolean);
+
+    const deliverables = {
+      feed: 'ENTREGABLES: (1) un prompt de generación visual listo para el motor; (2) el texto exacto que debe colocarse sobre la imagen en un bloque separado; (3) un copy de publicación y CTA. Define un único punto focal, jerarquía, márgenes y área segura. No inventes texto.',
+      carousel: 'ENTREGABLES: diseña el carrusel diapositiva por diapositiva. Para cada una indica objetivo, texto visible breve, propuesta visual y continuidad. Incluye portada con gancho, progresión lógica y cierre/CTA. Genera una instrucción visual consistente para todas las diapositivas y evita cambios de identidad gráfica.',
+      infographic: 'ENTREGABLES: crea una infografía informativa, no un video ni un Reel. Presenta título, secciones, datos verificables, subtítulos, iconografía, jerarquía tipográfica y recorrido de lectura. Mantén cada bloque conciso y reserva una zona de fuentes. No añadas cifras o afirmaciones que no estén respaldadas.',
+      reel: 'ENTREGABLES: crea un video vertical breve. Entrega gancho de apertura, escenas secuenciadas con duración, acción visual por toma, encuadre, movimiento, voz en off, textos en pantalla, ritmo de edición y CTA. Mantén continuidad de sujeto, vestuario, locación y utilería.',
+      story: 'ENTREGABLES: crea una secuencia de historias verticales, pantalla por pantalla. Para cada pantalla especifica propósito, elemento visual, texto exacto, interacción/sticker y transición. Una sola acción o mensaje principal por pantalla y CTA final.',
+      script: 'ENTREGABLES: genera un guion técnico/storyboard por escena en tabla con número, duración, imagen/acción, tipo de plano, movimiento de cámara, diálogo/voz en off, texto en pantalla, audio y transición. Incluye reglas de continuidad y recursos requeridos.',
+      textpost: 'ENTREGABLES: redacta un post listo para publicar en el idioma y extensión indicados. Incluye gancho inicial, desarrollo claro, cierre/CTA y hashtags solo según la selección. No inventes datos ni testimonios. Si el motor seleccionado es visual, entrega además una propuesta breve de imagen complementaria separada del copy.',
+      ad: 'ENTREGABLES: prepara una propuesta publicitaria con concepto creativo, titular, texto principal, beneficio, prueba disponible, objeción y CTA. Entrega las variantes solicitadas y una dirección visual por variante. No prometas resultados que no estén sustentados.',
+      thumbnail: 'ENTREGABLES: diseña una miniatura para YouTube legible a tamaño reducido. Define sujeto, expresión/emoción, texto breve, jerarquía, contraste y composición. Mantén los elementos esenciales en una zona segura y entrega el texto por separado si el motor no lo reproduce con precisión.',
+      pinterest: 'ENTREGABLES: prepara un Pin optimizado para descubrimiento: concepto visual vertical, título, descripción, palabras clave, beneficio para guardar y CTA/destino. Prioriza claridad, utilidad y una jerarquía que funcione en móvil.',
+      cover: 'ENTREGABLES: diseña una portada/banner para la ubicación elegida. Respeta relación de aspecto, recortes entre dispositivos y zonas seguras. Mantén titular y logotipo en áreas visibles; no conviertas la pieza en un post de feed.',
+      poster: 'ENTREGABLES: diseña un afiche/flyer con jerarquía de información: título, fecha/hora, lugar, datos esenciales, organizador y CTA. Asegura legibilidad y no omitas datos logísticos. Si falta un dato, márcalo como pendiente, no lo inventes.',
+      document: 'ENTREGABLES: estructura un documento/carrusel PDF multipágina. Define portada, índice o secuencia, contenido de cada página, jerarquía editorial, gráficos, encabezados/pies y referencias. Conserva consistencia visual y legibilidad móvil.',
+      quote: 'ENTREGABLES: crea una pieza tipográfica para una frase/cita. Reproduce literalmente el texto proporcionado, atribuye solo si la fuente está verificada y diferencia visualmente frase, autor y fuente. No inventes atribuciones.',
+      testimonial: 'ENTREGABLES: crea una pieza de testimonio/caso de éxito basada exclusivamente en el contenido autorizado. Separa cita, nombre/cargo, contexto y resultado verificable. Respeta el nivel de consentimiento y anonimiza cuando se haya indicado.',
+      ugc: 'ENTREGABLES: crea un video UGC con apariencia natural y auténtica. Incluye perfil del creador, gancho, problema, demostración/experiencia, evidencia real, disclosure publicitario cuando corresponda y CTA. Evita testimonios ficticios o claims no probados.',
+      live: 'ENTREGABLES: crea una pieza promocional para un live/transmisión y una secuencia de recordatorios. Incluye título, fecha/hora/zona horaria, presentadores, agenda, plataforma y CTA para activar recordatorio o enviar preguntas.',
+      longvideo: 'ENTREGABLES: desarrolla un video largo para YouTube con promesa de apertura, guion por capítulos, ritmo de retención, B-roll, transiciones, CTA y propuesta de título/miniatura. Incluye tiempos estimados y evita introducciones innecesariamente largas.',
+      product: 'ENTREGABLES: presenta el producto/servicio con características comprobables, beneficios, contexto de uso y las vistas/tomas elegidas. Separa especificaciones de afirmaciones comerciales y no inventes prestaciones. Añade copy y CTA.',
+      podcastClip: 'ENTREGABLES: selecciona o construye un clip breve de podcast/entrevista con momento central, entrada contextual mínima, subtítulos, ritmo, identificación de participantes y CTA al episodio completo. No inventes citas ni atribuciones.',
+      audio: 'ENTREGABLES: crea un brief de audio/música/jingle con propósito, duración, emoción, estilo, ritmo, instrumentación, estructura, mezcla y cierre. Si hay voz, entrega el texto hablado en un bloque separado. No imites la voz ni el estilo identificable de una persona viva.'
+    };
+
+    const engineGuidance = {
+      text: 'MOTOR DE TEXTO: entrega el paquete de contenido completo, con secciones claras, copy final y prompts complementarios cuando proceda. No afirmes haber generado imágenes o videos.',
+      image: 'MOTOR DE IMAGEN: redacta un prompt visual directo, específico y sin instrucciones contradictorias. Separa el copy y el texto que debe aparecer en la imagen. Evita parámetros que el motor no soporte; no afirmes que puede reproducir texto con exactitud garantizada.',
+      video: 'MOTOR DE VIDEO: estructura el prompt con sujeto, acción, entorno, progresión temporal, encuadre, movimiento de cámara, luz y continuidad. Si el formato seleccionado es estático, conserva una salida estática; no la conviertas en video.',
+      audio: 'MOTOR DE AUDIO: define intención, duración, idioma, ritmo, timbre, instrumentación, estructura y uso. Si el formato solicitado no es audio, no cambies el entregable; ofrece instrucciones sonoras solo como complemento opcional.'
+    };
+    const modeCompatible = {
+      static: ['image', 'text'], sequence: ['image', 'video', 'text'], video: ['video', 'text'], text: ['text'], mixed: ['image', 'video', 'text'], audio: ['audio', 'text']
+    };
+    const compatible = (modeCompatible[format.mode] || ['text']).includes(selectedEngineType);
+    const engineMismatch = !compatible ? `NOTA DE COMPATIBILIDAD\nEl motor seleccionado pertenece a la categoría ${selectedEngineType}, mientras el entregable solicitado es ${format.label.toLowerCase()}. Conserva el formato seleccionado y no lo transformes en ${selectedEngineType === 'video' ? 'un video' : selectedEngineType === 'audio' ? 'una pieza de audio' : 'una imagen'} salvo como complemento explícitamente solicitado. Si el motor no puede producirlo directamente, entrega un prompt complementario o indica la limitación.` : '';
+
+    const sourceForPrompt = selectedEngineType === 'image' && sourcePlacement && ['image', 'both'].includes(sourcePlacement)
+      ? 'Para referencias dentro de la imagen, reserva un área clara para una cita breve o nota de fuente; no intentes renderizar URLs largas ni bibliografías extensas como texto dentro de la imagen.' : '';
+    const engineSpecific = [engineGuidance[selectedEngineType] || engineGuidance.text, engineMismatch, sourceForPrompt].filter(Boolean).join('\n\n');
+    const modelParameter = isMidjourney && aspectRatio ? `\nPARÁMETRO OPCIONAL PARA MIDJOURNEY\n--ar ${aspectRatio.replace(':', ':')}` : '';
+    const negativeBlock = checked('negativePrompt') ? `\nPROMPT NEGATIVO / EXCLUSIONES\n${val('avoid') || 'texto ilegible, artefactos, marcas de agua, elementos duplicados, anatomía distorsionada, baja calidad, composición confusa'}. Añádelo únicamente si el motor seleccionado admite un campo negativo separado.` : '';
+
+    const fullPrompt = [
+      `Actúa como especialista en creación y optimización de contenido para redes sociales, con conocimiento del formato, la audiencia, la dirección creativa y el motor seleccionado.`,
+      `MOTOR DE IA SELECCIONADO\n${selectedEngine.name}. ${selectedEngine.guide}`,
+      sharedBlocks.join('\n\n'),
+      `ENTREGABLES ESPECÍFICOS\n${deliverables[key] || 'Entrega una pieza coherente con el formato seleccionado y los requisitos especificados.'}`,
+      engineSpecific,
+      modelParameter,
+      negativeBlock,
+      `CONTROL DE CALIDAD\nAntes de finalizar, comprueba que las variables aplicadas corresponden al formato ${format.label}; que no se han agregado campos propios de otro formato; que el contenido es adecuado para ${val('platform') || 'la plataforma indicada'}; que copy, CTA, idioma, dimensiones y referencias son coherentes. No inventes estadísticas, fuentes, citas, nombres, ubicaciones ni datos. Señala claramente cualquier dato faltante o supuesto.`,
+      `FORMATO DE RESPUESTA\nEntrega instrucciones claras, utilizables y listas para copiar en el motor indicado. Separa prompt principal, copy, textos de pantalla y notas de producción cuando corresponda. No describas capacidades que el motor no tenga.`
+    ].filter(Boolean).join('\n\n');
+
+    spanishPrompt = fullPrompt;
+    englishPrompt = '';
+    translated = false;
+    $('emptyState').classList.add('hidden');
+    $('outputBox').classList.remove('hidden');
+    $('output').value = spanishPrompt;
+    $('engineBadge').textContent = engine() ? selectedEngine.name : 'MOTOR GENERAL';
+    $('translate').disabled = false;
+    $('copy').disabled = false;
+    $('download').disabled = false;
+    $('downloadJsonPrompt').disabled = false;
+    $('engineNote').textContent = `${selectedEngine.guide} El formato seleccionado (${format.label}) determina los entregables; el motor modifica únicamente las instrucciones técnicas.`;
+    $('engineGuide').textContent = $('engineNote').textContent;
+    activeTab = 'es';
+    setTab('es');
+    updateAppliedChips();
+    ensureCurrentProject();
+    syncCurrentProject();
+    setStatus(`Prompt generado para ${format.label}.`);
+    $('outputPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function setTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll('.tab').forEach((button) => button.classList.toggle('active', button.dataset.tab === tab));
+    $('outLabel').textContent = tab === 'es' ? 'PROMPT · ESPAÑOL' : 'PROMPT · ENGLISH';
+    $('output').value = tab === 'es' ? spanishPrompt : (englishPrompt || 'Pulsa “Traducir al inglés” para crear la versión inglesa.');
+    $('output').setAttribute('aria-label', tab === 'es' ? 'Prompt en español' : 'Prompt en inglés');
+    if (tab === 'en' && !englishPrompt) setStatus('Traducción pendiente');
+    else if (tab === 'en') setStatus('Versión inglesa disponible');
+    else if (spanishPrompt) setStatus('Prompt generado');
+  }
+  function splitIntoChunks(text, maxLength) {
+    const chunks = [];
+    let remaining = text;
+    while (remaining.length > maxLength) {
+      let cut = Math.max(remaining.lastIndexOf('\n', maxLength), remaining.lastIndexOf(' ', maxLength));
+      if (cut < maxLength * 0.5) cut = maxLength;
+      chunks.push(remaining.slice(0, cut));
+      remaining = remaining.slice(cut);
+    }
+    if (remaining) chunks.push(remaining);
+    return chunks;
+  }
+  function decodeHtmlEntities(text) {
+    const element = document.createElement('textarea');
+    element.innerHTML = text;
+    return element.value;
+  }
+  async function translatePrompt() {
+    if (!spanishPrompt) { setStatus('Genera primero un prompt.', true); return; }
+    if (translated && englishPrompt) { setTab('en'); return; }
+    const button = $('translate');
+    const originalText = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Traduciendo…';
+    setStatus('Conectando con el servicio externo de traducción.');
+    try {
+      const translatedChunks = [];
+      for (const chunk of splitIntoChunks(spanishPrompt, 430)) {
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=es|en`;
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        if (!data.responseData?.translatedText || (data.responseStatus && data.responseStatus !== 200)) throw new Error('Respuesta de traducción no disponible');
+        translatedChunks.push(decodeHtmlEntities(data.responseData.translatedText));
+      }
+      englishPrompt = translatedChunks.join('');
+      translated = true;
+      $('engineBadge').textContent += ' · ES/EN';
+      setTab('en');
+      setStatus('Traducción completada.');
+      syncCurrentProject();
+    } catch (error) {
+      setStatus('No se pudo traducir. Comprueba la conexión o inténtalo más tarde.', true);
+      $('engineNote').textContent = 'La traducción utiliza un servicio externo. Puedes seguir utilizando y exportando el prompt en español.';
+    } finally {
+      button.disabled = !spanishPrompt;
+      button.textContent = originalText;
+    }
+  }
+  async function copyPrompt() {
+    const text = $('output').value;
+    if (!text || text.startsWith('Pulsa “Traducir')) { setStatus('No hay un prompt para copiar.', true); return; }
+    try {
+      await navigator.clipboard.writeText(text);
+      setStatus('Prompt copiado al portapapeles.');
+    } catch {
+      $('output').focus();
+      $('output').select();
+      const copied = document.execCommand('copy');
+      setStatus(copied ? 'Prompt copiado al portapapeles.' : 'Selecciona el texto y cópialo manualmente.', !copied);
+    }
+  }
+  function triggerDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = filename;
+    anchor.style.display = 'none';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+  function downloadPrompt() {
+    const text = $('output').value;
+    if (!text) return;
+    triggerDownload(new Blob([text], { type: 'text/plain;charset=utf-8' }), `prompt-social-${activeTab}.txt`);
+    setStatus('Prompt descargado en formato TXT.');
+  }
+  function downloadPromptJson() {
+    const prompt = $('output').value;
+    if (!prompt || !spanishPrompt) { setStatus('Genera primero un prompt para exportarlo.', true); return; }
+    const payload = {
+      app: 'Prompt Studio Social', version: APP_VERSION, exportedAt: new Date().toISOString(), language: activeTab,
+      engine: engine(), engineName: selectedEngineInfo().name, prompt, spanishPrompt, englishPrompt: englishPrompt || null,
+      configuration: { ...emptyFormSnapshot(), aspectRatio, aspectDimensions },
+      contentVariables: deepClone(contentVariables)
+    };
+    triggerDownload(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' }), `prompt-social-${new Date().toISOString().slice(0, 10)}.json`);
+    setStatus('Prompt exportado como JSON.');
+  }
+
+  // Themes: explicit light/dark choices plus automatic system preference.
+  const themeButtons = [...document.querySelectorAll('[data-theme-choice]')];
+  let themePreference = 'system';
+  themePreference = storageGet(themeStorageKey) || 'system';
+  function applyTheme(preference) {
+    themePreference = preference;
+    const systemLight = window.matchMedia?.('(prefers-color-scheme: light)').matches;
+    const actual = preference === 'system' ? (systemLight ? 'light' : 'dark') : preference;
+    document.documentElement.dataset.theme = actual;
+    document.documentElement.dataset.themePreference = preference;
+    themeButtons.forEach((button) => button.classList.toggle('active', button.dataset.themeChoice === preference));
+    storageSet(themeStorageKey, preference);
+  }
+  themeButtons.forEach((button) => button.addEventListener('click', () => applyTheme(button.dataset.themeChoice)));
+  const themeMedia = window.matchMedia?.('(prefers-color-scheme: light)');
+  if (themeMedia?.addEventListener) themeMedia.addEventListener('change', () => { if (themePreference === 'system') applyTheme('system'); });
+  else if (themeMedia?.addListener) themeMedia.addListener(() => { if (themePreference === 'system') applyTheme('system'); });
+  applyTheme(themePreference);
+
+  function makeCardsCollapsible() {
+    document.querySelectorAll('.leftcol .panel, .rightcol .panel').forEach((panel, index) => {
+      const head = panel.querySelector(':scope > .panel-head');
+      if (!head || panel.classList.contains('collapsible-card')) return;
+      const body = document.createElement('div');
+      body.className = 'panel-body';
+      [...panel.children].slice(1).forEach((node) => body.appendChild(node));
+      panel.appendChild(body);
+      panel.classList.add('collapsible-card');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'collapse-toggle';
+      button.setAttribute('aria-label', 'Plegar o desplegar tarjeta');
+      button.setAttribute('aria-expanded', 'true');
+      button.textContent = '−';
+      button.addEventListener('click', () => {
+        const collapsed = panel.classList.toggle('collapsed');
+        button.setAttribute('aria-expanded', String(!collapsed));
+        button.textContent = collapsed ? '+' : '−';
+      });
+      head.appendChild(button);
+      const outputPanel = panel.id === 'outputPanel';
+      const defaultCollapsed = panel.closest('.leftcol') ? index > 0 : (!outputPanel && index > 0);
+      if (defaultCollapsed) {
+        panel.classList.add('collapsed');
+        button.setAttribute('aria-expanded', 'false');
+        button.textContent = '+';
+      }
+    });
+  }
+
+  function emptyFormSnapshot() {
+    const fields = {};
+    projectFieldIds.forEach((id) => {
+      const element = $(id);
+      if (element) fields[id] = element.type === 'checkbox' ? element.checked : element.value;
+    });
+    return fields;
+  }
+  function createProjectObject(name = 'Proyecto sin título') {
+    return {
+      id: `p-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name, updatedAt: new Date().toISOString(), version: APP_VERSION,
+      fields: emptyFormSnapshot(), aspectRatio, aspectDimensions, contentVariables: deepClone(contentVariables), spanishPrompt, englishPrompt, activeTab
+    };
+  }
+  function currentSnapshot() {
+    return {
+      id: currentProjectId || `p-${Date.now()}`, name: $('projectName').value.trim() || 'Proyecto sin título',
+      updatedAt: new Date().toISOString(), version: APP_VERSION, fields: emptyFormSnapshot(), aspectRatio, aspectDimensions,
+      contentVariables: deepClone(contentVariables), spanishPrompt, englishPrompt, activeTab
+    };
+  }
+  function persistProjects() {
+    if (!storageSet(projectStorageKey, JSON.stringify(projects))) setProjectStatus('El navegador no pudo guardar automáticamente. Exporta una copia JSON.', true);
+  }
+  function renderProjectList() {
+    const select = $('projectSelect');
+    const current = currentProjectId;
+    select.innerHTML = '';
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = projects.length ? 'Seleccionar un proyecto guardado…' : 'Sin proyectos guardados';
+    placeholder.disabled = true;
+    select.appendChild(placeholder);
+    projects.slice().sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || '')).forEach((project) => {
+      const option = document.createElement('option');
+      option.value = project.id;
+      option.textContent = project.name || 'Proyecto sin título';
+      select.appendChild(option);
+    });
+    select.value = current && projects.some((project) => project.id === current) ? current : '';
+  }
+  function ensureCurrentProject() {
+    if (currentProjectId && projects.some((project) => project.id === currentProjectId)) return;
+    const suggestedName = val('topic') ? val('topic').slice(0, 48) : 'Proyecto nuevo';
+    const project = createProjectObject(suggestedName);
+    currentProjectId = project.id;
+    projects.unshift(project);
+    $('projectName').value = project.name;
+    renderProjectList();
+    persistProjects();
+  }
+  function syncCurrentProject() {
+    if (!currentProjectId) return;
+    const snapshot = currentSnapshot();
+    const index = projects.findIndex((project) => project.id === currentProjectId);
+    if (index >= 0) projects[index] = snapshot;
+    else projects.unshift(snapshot);
+    renderProjectList();
+    persistProjects();
+  }
+  function migrateProject(project) {
+    if (!project || !project.fields || typeof project.fields !== 'object') return null;
+    const migrated = { ...project };
+    migrated.id = migrated.id || `p-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    migrated.name = migrated.name || 'Proyecto importado';
+    migrated.fields = { ...migrated.fields };
+    migrated.contentVariables = normalizeContentVariables(migrated.contentVariables);
+    migrated.aspectRatio = migrated.aspectRatio || '';
+    migrated.aspectDimensions = migrated.aspectDimensions || '';
+    migrated.updatedAt = migrated.updatedAt || new Date().toISOString();
+    migrated.version = APP_VERSION;
+    return migrated;
+  }
+  function activateProject(rawProject) {
+    const project = migrateProject(rawProject);
+    if (!project) return;
+    currentProjectId = project.id;
+    $('projectName').value = project.name;
+    contentVariables = project.contentVariables || {};
+    projectFieldIds.forEach((id) => {
+      const element = $(id);
+      if (!element) return;
+      const value = project.fields[id];
+      if (element.type === 'checkbox') element.checked = Boolean(value);
+      else if (element.type === 'range') element.value = value || 3;
+      else if (element.tagName === 'SELECT') {
+        const targetValue = value === undefined || value === null ? '' : String(value);
+        element.value = [...element.options].some((option) => option.value === targetValue) ? targetValue : '';
+      } else if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') element.value = value ?? '';
+      else element.value = '';
+    });
+    aspectRatio = project.aspectRatio || '';
+    aspectDimensions = project.aspectDimensions || '';
+    if (aspectDimensions.includes('×')) {
+      const match = aspectDimensions.match(/(\d+)\s*×\s*(\d+)/);
+      if (match) { $('customWidth').value = match[1]; $('customHeight').value = match[2]; }
+    }
+    spanishPrompt = project.spanishPrompt || '';
+    englishPrompt = project.englishPrompt || '';
+    translated = Boolean(englishPrompt);
+    activeTab = project.activeTab || 'es';
+    $('topicCount').textContent = `${val('topic').length} caracteres`;
+    const detailValue = Number($('detail').value || 3);
+    $('detailValue').textContent = `${detailValue} · ${['Básico', 'Breve', 'Medio', 'Alto', 'Máximo'][detailValue - 1]}`;
+    updateAudienceVisibility();
+    updateSourceVisibility();
+    updateCustomEngineVisibility();
+    updateFormatVisibility();
+    updateDetailAvailability();
+    syncRatioChips();
+    if (spanishPrompt) {
+      $('emptyState').classList.add('hidden');
+      $('outputBox').classList.remove('hidden');
+      $('translate').disabled = false;
+      $('copy').disabled = false;
+      $('download').disabled = false;
+      $('downloadJsonPrompt').disabled = false;
+      setTab(activeTab);
+    } else {
+      $('emptyState').classList.remove('hidden');
+      $('outputBox').classList.add('hidden');
+      $('output').value = '';
+      $('translate').disabled = true;
+      $('copy').disabled = true;
+      $('download').disabled = true;
+      $('downloadJsonPrompt').disabled = true;
+      setTab('es');
+    }
+    const engineHint = selectedEngineInfo().guide;
+    $('engineGuide').textContent = engineHint;
+    $('engineNote').textContent = engineHint;
+    updateAppliedChips();
+    renderProjectList();
+    $('projectSelect').value = currentProjectId;
+    setProjectStatus(`Proyecto activo: ${project.name}`);
+    syncCurrentProject();
+  }
+  function resetFormState() {
+    closeContentVariablesModal(false);
+    projectFieldIds.forEach((id) => {
+      const element = $(id);
+      if (!element) return;
+      if (element.type === 'checkbox') element.checked = false;
+      else if (element.type === 'range') element.value = 3;
+      else element.value = '';
+    });
+    $('detail').disabled = true;
+    $('detailValue').textContent = '3 · Medio';
+    $('topicCount').textContent = '0 caracteres';
+    contentVariables = {};
+    aspectRatio = '';
+    aspectDimensions = '';
+    spanishPrompt = '';
+    englishPrompt = '';
+    translated = false;
+    activeTab = 'es';
+    $('emptyState').classList.remove('hidden');
+    $('outputBox').classList.add('hidden');
+    $('output').value = '';
+    $('translate').disabled = true;
+    $('copy').disabled = true;
+    $('download').disabled = true;
+    $('downloadJsonPrompt').disabled = true;
+    $('engineBadge').textContent = 'ES · SIN GENERAR';
+    $('engineNote').textContent = 'Selecciona un motor para ajustar la estructura y las instrucciones técnicas.';
+    $('engineGuide').textContent = 'Selecciona un motor para mostrar recomendaciones.';
+    $('editContentVars').textContent = '⚙ Configurar variables de este formato';
+    updateAudienceVisibility();
+    updateSourceVisibility();
+    updateCustomEngineVisibility();
+    updateFormatVisibility();
+    syncRatioChips();
+    updateAppliedChips();
+    setTab('es');
+    setStatus('Campos limpios. Selecciona el formato y completa tu brief.');
+  }
+  function resetAll() {
+    resetFormState();
+    syncCurrentProject();
+    if (currentProjectId) setProjectStatus('Formulario del proyecto actual restablecido.');
+    else setProjectStatus('Formulario limpio. Crea un proyecto o comienza a escribir.');
+  }
+  function createProject() {
+    syncCurrentProject();
+    resetFormState();
+    const project = createProjectObject(`Nuevo proyecto ${projects.length + 1}`);
+    currentProjectId = project.id;
+    projects.unshift(project);
+    $('projectName').value = project.name;
+    renderProjectList();
+    $('projectSelect').value = currentProjectId;
+    persistProjects();
+    setProjectStatus('Nuevo proyecto creado. Completa el brief para empezar.');
+  }
+  function downloadProjectJson(project) {
+    const blob = new Blob([JSON.stringify(project, null, 2)], { type: 'application/json;charset=utf-8' });
+    triggerDownload(blob, `${slugify(project.name)}.json`);
+  }
+  async function saveProjectLocal() {
+    if (!currentProjectId) ensureCurrentProject();
+    syncCurrentProject();
+    const project = projects.find((item) => item.id === currentProjectId) || currentSnapshot();
+    const filename = `${slugify(project.name)}.json`;
+    const json = JSON.stringify(project, null, 2);
+    if (typeof window.showSaveFilePicker === 'function') {
+      try {
+        const handle = await window.showSaveFilePicker({ suggestedName: filename, types: [{ description: 'Proyecto Prompt Studio Social (JSON)', accept: { 'application/json': ['.json'] } }] });
+        const writable = await handle.createWritable();
+        await writable.write(json);
+        await writable.close();
+        setProjectStatus(`Proyecto guardado: ${handle.name || filename}`);
+        return;
+      } catch (error) {
+        if (error?.name === 'AbortError') { setProjectStatus('Guardado cancelado. El proyecto permanece en el navegador.'); return; }
+      }
+    }
+    downloadProjectJson(project);
+    setProjectStatus('Se descargó el proyecto JSON. Puedes mover el archivo a cualquier carpeta local.');
+  }
+  async function openProjectFile(file) {
+    if (!file) return;
+    try {
+      const imported = migrateProject(safeParse(await file.text(), null));
+      if (!imported) throw new Error('Invalid project');
+      const index = projects.findIndex((project) => project.id === imported.id);
+      if (index >= 0) projects[index] = imported;
+      else projects.unshift(imported);
+      activateProject(imported);
+      persistProjects();
+      setProjectStatus(`Proyecto importado: ${imported.name}`);
+    } catch {
+      setProjectStatus('No se pudo abrir el archivo. Selecciona un JSON exportado por Prompt Studio Social.', true);
+    } finally {
+      $('projectFile').value = '';
+    }
+  }
+  function loadProjectCollection() {
+    let collection = safeParse(storageGet(projectStorageKey) || '[]', []);
+    let wasMigrated = false;
+    if (!Array.isArray(collection) || collection.length === 0) {
+      for (const key of legacyStorageKeys) {
+        const legacy = safeParse(storageGet(key) || '[]', []);
+        if (Array.isArray(legacy) && legacy.length) { collection = legacy; wasMigrated = true; break; }
+      }
+    }
+    projects = Array.isArray(collection) ? collection.map(migrateProject).filter(Boolean) : [];
+    if (wasMigrated) persistProjects();
+    currentProjectId = '';
+    $('projectName').value = '';
+    renderProjectList();
+    resetFormState();
+    setProjectStatus(projects.length ? 'Formulario vacío. Selecciona un proyecto guardado o crea uno nuevo.' : 'Formulario vacío. Crea un proyecto para empezar.');
+  }
+
+  function bindEvents() {
+    $('newProject').addEventListener('click', createProject);
+    $('saveLocal').addEventListener('click', saveProjectLocal);
+    $('openProject').addEventListener('click', () => $('projectFile').click());
+    $('projectFile').addEventListener('change', (event) => openProjectFile(event.target.files?.[0]));
+    $('projectSelect').addEventListener('change', () => {
+      const id = $('projectSelect').value;
+      if (!id) return;
+      syncCurrentProject();
+      const project = projects.find((item) => item.id === id);
+      if (project) activateProject(project);
+    });
+    $('projectName').addEventListener('input', () => {
+      const project = projects.find((item) => item.id === currentProjectId);
+      if (!project) return;
+      project.name = $('projectName').value || 'Proyecto sin título';
+      project.updatedAt = new Date().toISOString();
+      renderProjectList();
+      $('projectSelect').value = currentProjectId;
+      persistProjects();
+    });
+    document.querySelector('.layout').addEventListener('input', (event) => {
+      if (event.target?.id === 'topic') {
+        $('topicCount').textContent = `${$('topic').value.length} caracteres`;
+        updateDetailAvailability();
+      }
+      updateAppliedChips();
+      if (!currentProjectId && event.target?.id !== 'projectName') ensureCurrentProject();
+      if (currentProjectId) syncCurrentProject();
+    });
+    document.querySelector('.layout').addEventListener('change', (event) => {
+      const id = event.target?.id;
+      if (id === 'audience') updateAudienceVisibility();
+      if (id === 'sourcePlacement') updateSourceVisibility();
+      if (id === 'engine') {
+        updateCustomEngineVisibility();
+        const info = selectedEngineInfo();
+        $('engineGuide').textContent = info.guide;
+        $('engineNote').textContent = info.guide;
+        if (spanishPrompt) setStatus('Motor actualizado. Vuelve a generar el prompt para aplicar el cambio.');
+      }
+      if (id === 'format') {
+        updateFormatVisibility();
+        if (val('format')) openContentVariablesModal();
+      }
+      if (id === 'platform') updateFormatHint();
+      updateAppliedChips();
+      if (!currentProjectId && id) ensureCurrentProject();
+      if (currentProjectId) syncCurrentProject();
+    });
+    $('detail').addEventListener('input', () => {
+      const value = Number($('detail').value);
+      $('detailValue').textContent = `${value} · ${['Básico', 'Breve', 'Medio', 'Alto', 'Máximo'][value - 1]}`;
+      syncCurrentProject();
+    });
+    $('applyCustomRatio').addEventListener('click', applyCustomRatio);
+    $('clearCustomRatio').addEventListener('click', () => {
+      $('customWidth').value = '';
+      $('customHeight').value = '';
+      aspectRatio = '';
+      aspectDimensions = '';
+      syncRatioChips();
+      updateFormatHint();
+      syncCurrentProject();
+    });
+    $('generate').addEventListener('click', buildPrompt);
+    $('translate').addEventListener('click', translatePrompt);
+    $('copy').addEventListener('click', copyPrompt);
+    $('download').addEventListener('click', downloadPrompt);
+    $('downloadJsonPrompt').addEventListener('click', downloadPromptJson);
+    $('reset').addEventListener('click', resetAll);
+    $('editContentVars').addEventListener('click', openContentVariablesModal);
+    $('cvApply').addEventListener('click', () => closeContentVariablesModal(true));
+    $('cvSkip').addEventListener('click', () => closeContentVariablesModal(false));
+    $('cvClose').addEventListener('click', () => closeContentVariablesModal(false));
+    $('contentVarsModal').addEventListener('click', (event) => { if (event.target === $('contentVarsModal')) closeContentVariablesModal(false); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !$('contentVarsModal').classList.contains('hidden')) closeContentVariablesModal(false); });
+    document.querySelectorAll('.tab').forEach((button) => button.addEventListener('click', () => setTab(button.dataset.tab)));
+    ['audienceCustom', 'sourceDetails', 'customEngine'].forEach((id) => $(id).addEventListener('input', updateAppliedChips));
+  }
+
+  renderRatioPresets();
+  makeCardsCollapsible();
+  bindEvents();
+  loadProjectCollection();
+  updateFormatVisibility();
+})();
+</script></body>
+</html>
